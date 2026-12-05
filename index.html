@@ -368,7 +368,7 @@ if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
  }
  function render(){
   const k=picker.value;
-  document.getElementById("recent-rain-label").textContent=stations[k]+" · "+fmt.format(dates[0])+" to "+fmt.format(dates[4]);
+  document.getElementById("recent-rain-label").textContent=stations[k]+" · "+fmt.format(dates[0])+" to "+fmt.format(dates[dates.length - 1]);
   plot("recent-rain-chart","recent","Six completed days at "+stations[k],dates.map(d=>fmt.format(d)),keys.map(d=>seeds[k][d]??null),4);
   plot("archive-rain-chart","archive","October archive at "+stations[k],["26 Oct","27 Oct","28 Oct","29 Oct","30 Oct","31 Oct"],samples[k],9);
  }
