@@ -173,6 +173,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .remainder-table caption{text-align:left;font-weight:bold;margin-bottom:.3em}
 .remainder-table th,.remainder-table td{border-block:1px solid var(--line);padding:.28em .45em}
 .remainder-table thead th{border-block-start:1px solid var(--ink)}
+.loose-ten{gap:.28em}.make-ten button{min-height:44px}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="count-strawberry" viewBox="0 0 84 70">
@@ -216,8 +217,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <h2 id="counting-title">Units and successors</h2>
 <section id="successor" aria-labelledby="successor-title">
 <h3 id="successor-title">One potato</h3>
-<p>Here’s one potato. <strong>One potato is our unit.</strong> Put one more beside it. Now put one more beside those.</p>
-<aside class="definition-unit" aria-label="Definition to learn"><strong>Definition · Learn this</strong><p>The successor of a counting number is the number you get by adding 1.</p></aside>
+<p>Here’s one potato. <strong>One potato is our unit.</strong> Tap in the box below to put one more beside it.</p>
 <div class="successor-demo">
 <p id="successor-count" aria-live="polite">One potato.</p>
 <button type="button" class="potato-field" id="successor-add" aria-label="Add one potato">
@@ -226,16 +226,11 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 </button>
 <button type="button" class="count-again" id="successor-reset">Start again</button>
 <div class="successor-tally-row"><span>Tally</span><span id="successor-tally" class="count-tally" role="img"></span></div>
-<div class="make-ten" id="make-ten" hidden>
-<p><strong>Nine has a digit. Ten needs a new place.</strong> Bundle ten ones to make one ten. What’s left loose?</p>
-<div class="place-board" aria-label="Bundle the potatoes into tens and ones">
-<div><strong>Tens</strong><span class="ten-bundle" role="img" aria-label="One bundle of ten"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></div>
-<div><strong>Ones</strong><span id="loose-ones"></span></div>
+<p id="potato-next" hidden><a href="#writing-numbers">We’ve reached nine. How do we write the next number? →</a></p>
 </div>
-<p class="place-reading" id="place-reading" aria-live="polite"></p>
-<p id="potato-next"><a href="#writing-numbers">Why do we write it this way? →</a></p>
-</div>
-</div>
+<aside class="definition-unit" aria-label="Definition to learn"><strong>Definition · Learn this</strong><p>The successor of a counting number is the number you get by adding 1.</p></aside>
+<h4>Tally marks</h4>
+<p>Make one <strong>vertical tally mark</strong> for each of the first four potatoes. For the fifth, draw a <strong>diagonal stroke</strong> across the four marks. Here it rises from left to right. Then start a new group. Try it on paper, or explain to someone how the marks show five.</p>
 <p class="math">1, 2, 3, 4, 5, …</p>
 <p>The three dots are an <strong>ellipsis</strong>. Here they mean the list continues. However far you’ve gone, you can always add 1 again. There is no last counting number. <strong>Infinity is not a counting number you eventually reach.</strong></p>
 <details class="history"><summary>Imagine a question young Gauss might ask</summary><p>Imagine the young Carl Friedrich Gauss at a kitchen table: “What comes after three? And after four? Can we always add another one?” Try his question yourself. Is there ever a last counting number?</p><p class="note">This scene is imagined, not a story we know happened.</p></details>
@@ -258,7 +253,15 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <h3 id="writing-numbers-title">How do we write the number?</h3>
 <p>A <strong>number</strong> tells us how many. A <strong>numeral</strong> is a way of writing a number. The symbols we use to write numbers in our usual system are called <strong>digits</strong>: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.</p>
 <p>From one to nine, one digit does the job. The tally can keep going, but there’s no single digit for ten. So we put ten ones together to make <strong>one ten</strong> and write <strong>10</strong>. We use the digit 1 again, but its place has changed. The 0, called <strong>zero</strong> or <strong>nought</strong>, shows there are no loose ones.</p>
-<table class="place-ten"><caption>Writing ten</caption><thead><tr><th scope="col">Tens</th><th scope="col">Ones</th></tr></thead><tbody><tr><td>1</td><td>0</td></tr></tbody></table>
+<div class="make-ten" id="make-ten">
+<p>Here are ten loose ones. Can we write them using the digits we already have?</p>
+<div class="place-board" aria-label="Bundle ten loose ones into one ten">
+<div><strong>Tens</strong><span class="empty-ones" id="no-tens">No tens yet</span><span class="ten-bundle" id="one-ten" role="img" aria-label="One bundle of ten" hidden><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></div>
+<div><strong>Ones</strong><span class="ones-dots loose-ten" id="ten-ones" role="img" aria-label="Ten loose ones"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><span class="empty-ones" id="no-ones" hidden>None left</span></div>
+</div>
+<p class="place-reading" id="place-reading" aria-live="polite"></p>
+<button type="button" class="count-again" id="group-ten" aria-pressed="false">Group ten ones</button>
+</div>
 <p><strong>10 means one ten and zero ones left over.</strong> What do 11 and 12 mean?</p>
 </section>
 <section class="chapter-passage" id="multiples-and-factors" aria-labelledby="multiples-title">
@@ -460,8 +463,8 @@ window.addEventListener('hashchange',openAnchor);openAnchor();
  const add=document.getElementById('successor-add'), reset=document.getElementById('successor-reset');
  const pile=document.getElementById('successor-potatoes'), count=document.getElementById('successor-count');
  const instruction=document.getElementById('potato-instruction'), tally=document.getElementById('successor-tally');
- const makeTen=document.getElementById('make-ten'), loose=document.getElementById('loose-ones'), reading=document.getElementById('place-reading');
- const words=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
+ const potatoNext=document.getElementById('potato-next');
+ const words=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
  const points=[[24,55,-16],[48,41,20],[69,57,-12],[35,72,8],[60,73,-25],[43,23,3],[74,28,30],[87,48,-10],[17,28,18],[18,75,-6],[55,55,14],[80,75,25]];
  const icon='<svg viewBox="0 0 44 31" focusable="false"><path d="M42 12c-1-8-10-12-19-11C15 2 4 4 2 12c-2 7 3 14 12 17 10 4 20 1 25-6 3-3 4-8 3-11Z" fill="#b88045" stroke="#694625" stroke-width="1.25"/><path d="M13 8h1m13 7h1m-9 5h1m13 2h1m-12-12h1m-13 6h1" stroke="#76502e" stroke-linecap="round" stroke-width="1.8"/></svg>';
  let units=1;
@@ -471,14 +474,25 @@ window.addEventListener('hashchange',openAnchor);openAnchor();
   let groups='';
   for(let left=units;left>0;left-=5){const n=Math.min(left,5);groups+='<span class="tally-group" aria-hidden="true">'+'<i></i>'.repeat(Math.min(n,4))+(n===5?'<i class="tally-fifth"></i>':'')+'</span>';}
   tally.innerHTML=groups;tally.setAttribute('aria-label',units+' tally marks');
-  makeTen.hidden=units<10;
-  if(units>=10){const ones=units-10;loose.innerHTML=ones?'<span class="ones-dots" aria-hidden="true">'+'<i></i>'.repeat(ones)+'</span>':'<span class="empty-ones">None left</span>';reading.textContent=units+' = 1 ten and '+ones+(ones===1?' one.':' ones.');}
-  if(units===12){add.setAttribute('aria-disabled','true');instruction.textContent='This picture stops at twelve. Counting doesn’t.';}
+  potatoNext.hidden=units<9;
+  if(units===9){add.setAttribute('aria-disabled','true');instruction.textContent='This picture stops at nine. Counting doesn’t.';}
   else{add.removeAttribute('aria-disabled');instruction.textContent='Tap anywhere in the picture to add one.';}
  }
- add.addEventListener('click',()=>{if(units<12){const previous=units;units++;show(previous);}});
+ add.addEventListener('click',()=>{if(units<9){const previous=units;units++;show(previous);}});
  reset.addEventListener('click',()=>{units=1;show();add.focus();});
  show();
+ const group=document.getElementById('group-ten'), reading=document.getElementById('place-reading');
+ let grouped=false;
+ group.addEventListener('click',()=>{
+  grouped=!grouped;
+  document.getElementById('no-tens').hidden=grouped;
+  document.getElementById('one-ten').hidden=!grouped;
+  document.getElementById('ten-ones').hidden=grouped;
+  document.getElementById('no-ones').hidden=!grouped;
+  group.setAttribute('aria-pressed',String(grouped));
+  group.textContent=grouped?'Unbundle the ten':'Group ten ones';
+  reading.textContent=grouped?'10 = 1 ten and 0 loose ones.':'Ten loose ones. No bundles yet.';
+ });
  const pairButton=document.getElementById('reveal-pairs'), result=document.getElementById('matching-result'), grid=document.getElementById('match-grid');
  pairButton.addEventListener('click',()=>{const reveal=result.hidden;result.hidden=!reveal;grid.classList.toggle('show-pairs',reveal);pairButton.setAttribute('aria-expanded',String(reveal));pairButton.textContent=reveal?'Hide the pairs':'Show the pairs';});
 })();
