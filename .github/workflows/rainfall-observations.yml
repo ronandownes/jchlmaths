@@ -1,7 +1,7 @@
-name: Refresh rainfall observations
+name: Refresh monthly rainfall
 on:
   schedule:
-    - cron: '17 6,14 * * *'
+    - cron: '17 6 * * 1'
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,45 +14,49 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Save complete daily station observations
+      - name: Save six complete published months
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import base64, json, os, re, subprocess, sys
-          from datetime import date, datetime, timedelta, timezone
-          from decimal import Decimal
+          import base64, csv, io, json, math, os, subprocess
+          from datetime import datetime, timezone
           from urllib.request import urlopen
-          endpoint = 'repos/' + os.environ['GITHUB_REPOSITORY'] + '/contents/rainfall-recent.json'
+          endpoint = 'repos/' + os.environ['GITHUB_REPOSITORY'] + '/contents/rainfall-monthly.json'
           previous = json.loads(subprocess.check_output(['gh', 'api', endpoint]))
-          history = json.loads(base64.b64decode(previous['content']))
-          before = json.dumps(history, sort_keys=True)
-          yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
-          expected = {f'{hour:02}:00' for hour in range(24)}
-          success = 0
-          for station in ('shannon', 'gurteen', 'finner'):
-              try:
-                  with urlopen(f'https://prodapi.met.ie/observations/{station}/yesterday', timeout=15) as response:
-                      records = json.load(response)
-                  if len(records) != 24 or {r['reportTime'] for r in records} != expected:
-                      raise ValueError('incomplete hourly coverage')
-                  if any(datetime.strptime(r['date'], '%d-%m-%Y').date() != yesterday for r in records):
-                      raise ValueError('feed does not cover yesterday')
-                  amounts = [Decimal(r['rainfall'].strip()) for r in records]
-                  if any(not x.is_finite() or x < 0 for x in amounts):
-                      raise ValueError('missing or invalid rainfall')
-                  history.setdefault(station, {})[yesterday.isoformat()] = float(sum(amounts))
-                  success += 1
-              except Exception as exc:
-                  print(f'{station}: {exc}', file=sys.stderr)
-          if success == 0:
-              sys.exit('No validated station totals; keeping the previous file.')
-          cutoff = (yesterday - timedelta(days=13)).isoformat()
-          history = {s:{key:n for key,n in values.items() if re.fullmatch(r'\d{4}-\d{2}-\d{2}',key) and key >= cutoff} for s,values in history.items()}
-          if json.dumps(history, sort_keys=True) != before:
+          existing = json.loads(base64.b64decode(previous['content']))
+          now = datetime.now(timezone.utc)
+          current = now.year * 12 + now.month - 1
+          stations = {}
+          for station, number in {'shannon': 518, 'gurteen': 1475, 'finner': 2075}.items():
+              url = f'https://clidata.met.ie/cli/climate_data/webdata/mly{number}.csv'
+              with urlopen(url, timeout=20) as response:
+                  lines = response.read().decode('utf-8-sig', errors='replace').splitlines()
+              header = next(i for i, line in enumerate(lines) if line.startswith('year,month,'))
+              totals = {}
+              for row in csv.DictReader(io.StringIO('\n'.join(lines[header:]))):
+                  try:
+                      year, month = int(row['year']), int(row['month'])
+                      rain = float(row['rain'])
+                      stamp = 12 * year + month - 1
+                      if 1 <= month <= 12 and current-24 <= stamp < current and math.isfinite(rain) and rain >= 0:
+                          totals[stamp] = rain
+                  except (KeyError, ValueError, TypeError):
+                      continue
+              stations[station] = totals
+          common = set.intersection(*(set(values) for values in stations.values()))
+          end = next((month for month in sorted(common, reverse=True) if all(i in common for i in range(month-5, month+1))), None)
+          if end is None:
+              raise SystemExit('No aligned six-month window; keeping previous chart.')
+          stamps = range(end-5, end+1)
+          periods = [f'{i//12:04}-{i%12+1:02}' for i in stamps]
+          if periods[-1] < existing['periods'][-1]:
+              raise SystemExit('Source older than the saved chart; keeping previous chart.')
+          result = {'periods': periods, 'stations': {name:[values[i] for i in stamps] for name,values in stations.items()}}
+          if result != existing:
               payload = json.dumps({
-                  'message': f'Update rainfall observations for {yesterday}',
-                  'content': base64.b64encode((json.dumps(history, sort_keys=True, indent=2)+'\n').encode()).decode(),
+                  'message': f'Update monthly rainfall through {periods[-1]}',
+                  'content': base64.b64encode((json.dumps(result, indent=2)+'\n').encode()).decode(),
                   'sha': previous['sha'],
               })
               subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-'], input=payload, text=True, check=True, stdout=subprocess.DEVNULL)
