@@ -45,6 +45,17 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .choice-exercise{padding:.32em 0 0}
 .count-array{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:.15em .42em;list-style:none;padding:0;max-width:18rem;margin:.35em 0 .75em}
 .count-array svg{display:block;width:100%;height:auto;aspect-ratio:84/70}
+
+[hidden]{display:none!important}
+.unit-box{border:1px solid var(--ink);border-radius:.32rem;padding:clamp(.4em,2vw,.85em);width:min(100%,26rem)}
+.unit-box .count-array{--columns:3;max-width:none;margin:0;gap:.22em .55em}
+.count-object,.count-again{font:inherit;color:inherit;background:white;cursor:pointer}
+.count-object{border:1px solid transparent;display:grid;grid-template-rows:auto 1.15em;justify-items:center;width:100%;padding:.08em .06em .15em;border-radius:.28em}
+.count-object:hover{border-color:#b8b7b2}
+.count-object[aria-pressed=true]{border-color:#526254;background:#f4f6f1}
+.count-index{font-variant-numeric:tabular-nums;line-height:1.15}
+.count-again{border:1px solid currentColor;border-radius:.2em;padding:.1em .45em}
+.unit-total{min-height:1.6em}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="egg-shell" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#dec1a7"/></linearGradient>
@@ -84,17 +95,16 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p class="code">Chapter 1</p>
 <h2 id="counting-title">Counting</h2>
 <p>I bet you’re able to count. Which of these objects would you like to count?</p>
-<p class="note">Click one.</p>
-<div class="count-choices" role="group" aria-label="Choose what to count"><button type="button" data-count-choice="egg" aria-controls="exercise-egg" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg><span>Eggs</span></button><button type="button" data-count-choice="car" aria-controls="exercise-car" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg><span>Cars</span></button><button type="button" data-count-choice="person" aria-controls="exercise-person" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg><span>People</span></button></div>
-<section class="choice-exercise" id="exercise-egg" hidden aria-labelledby="exercise-title-egg"><h3 id="exercise-title-egg" tabindex="-1">How many eggs can you count?</h3>
-<ul class="count-array" role="list" aria-label="Eggs to count" style="--columns:3"><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li></ul>
-<details class="check"><summary>Show one way to count</summary><p>Can you see two rows of three, or three columns of two?</p><p class="working math">3 + 3 = 6<br>2 + 2 + 2 = 6</p></details></section>
-<section class="choice-exercise" id="exercise-car" hidden aria-labelledby="exercise-title-car"><h3 id="exercise-title-car" tabindex="-1">How many cars can you count?</h3>
-<ul class="count-array" role="list" aria-label="Cars to count" style="--columns:4"><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li></ul>
-<details class="check"><summary>Show one way to count</summary><p>Count by rows of four, or by columns of two.</p><p class="working math">4 + 4 = 8<br>2 + 2 + 2 + 2 = 8</p></details></section>
-<section class="choice-exercise" id="exercise-person" hidden aria-labelledby="exercise-title-person"><h3 id="exercise-title-person" tabindex="-1">How many people can you count?</h3>
-<ul class="count-array" role="list" aria-label="People to count" style="--columns:3"><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li></ul>
-<details class="check"><summary>Show one way to count</summary><p>Count three at a time. Try turning the picture in your head: three rows, or three columns.</p><p class="working math">3 + 3 + 3 = 9<br>3 × 3 = 9</p></details></section>
+<p class="note">Pick a unit. Click one kind of object.</p>
+<div class="count-choices" role="group" aria-label="Choose what to count"><button type="button" data-count-choice="egg" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg><span>Eggs</span></button><button type="button" data-count-choice="car" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg><span>Cars</span></button><button type="button" data-count-choice="person" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg><span>People</span></button></div>
+<section class="choice-exercise" id="unit-exercise" hidden aria-labelledby="unit-exercise-title">
+<h3 id="unit-exercise-title" tabindex="-1">Count them</h3>
+<p id="unit-label"></p>
+<p>Tap each object once. Say the numbers as you go.</p>
+<div class="unit-box"><ul class="count-array" id="unit-array" role="list"></ul></div>
+<p class="unit-total" id="unit-total" aria-live="polite"></p>
+<button type="button" class="count-again" id="count-again" hidden>Count another group</button>
+</section>
 </section>
 <section class="opening" id="algebra-first" aria-labelledby="algebra-first-title">
 <p class="code">AF.2(c) · U.3</p>
@@ -159,16 +169,51 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <footer><a href="https://curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">Official Junior Cycle Mathematics learning outcomes</a></footer></details>
 </main><button type="button" id="screen" aria-pressed="false" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="exit" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button>
 <script>
+const units=Object.freeze({egg:['egg','eggs'],car:['car','cars'],person:['person','people']});
+function makeCountRound(key,random=Math.random){
+ if(!Object.hasOwn(units,key))return null;
+ const [single,plural]=units[key];
+ const size=4+Math.floor(random()*6);
+ const seen=new Set();
+ return {single,plural,size,tap(index){
+  if(!Number.isInteger(index)||index<0||index>=size||seen.has(index))return null;
+  seen.add(index);return {count:seen.size,done:seen.size===size};
+ }};
+}
 const countChoices=[...document.querySelectorAll('[data-count-choice]')];
-countChoices.forEach(button=>button.addEventListener('click',()=>{
- countChoices.forEach(choice=>{
-  const selected=choice===button;
-  choice.setAttribute('aria-pressed',String(selected));
-  document.getElementById(choice.getAttribute('aria-controls')).hidden=!selected;
- });
- const exercise=document.getElementById(button.getAttribute('aria-controls'));
- exercise.querySelector('h3').focus();
-}));
+const countBox=document.getElementById('unit-array'), countSection=document.getElementById('unit-exercise');
+const total=document.getElementById('unit-total'), again=document.getElementById('count-again');
+let currentUnit=null;
+function playCount(key){
+ const round=makeCountRound(key);
+ if(!round)return;
+ currentUnit=key;
+ countChoices.forEach(choice=>choice.setAttribute('aria-pressed',String(choice.dataset.countChoice===key)));
+ countSection.hidden=false;again.hidden=true;total.textContent='';
+ document.getElementById('unit-label').textContent='Your unit: one '+round.single+'.';
+ countBox.setAttribute('aria-label',round.plural+' to count');
+ countBox.replaceChildren();
+ for(let i=0;i<round.size;i++){
+  const item=document.createElement('li'), obj=document.createElement('button');
+  obj.type='button';obj.className='count-object';
+  obj.setAttribute('aria-label',round.single+' at position '+(i+1)+', not yet counted');
+  obj.setAttribute('aria-pressed','false');
+  obj.innerHTML='<svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-'+key+'"/></svg><span class="count-index" aria-hidden="true"></span>';
+  obj.addEventListener('click',()=>{
+   const state=round.tap(i);
+   if(!state)return;
+   obj.setAttribute('aria-pressed','true');
+   obj.setAttribute('aria-label',round.single+' at position '+(i+1)+', counted as '+state.count);
+   obj.querySelector('.count-index').textContent=String(state.count);
+   total.textContent=state.done?'You counted '+state.count+' '+round.plural+'. The last number tells you how many there are.':String(state.count);
+   if(state.done)again.hidden=false;
+  });
+  item.append(obj);countBox.append(item);
+ }
+ document.getElementById('unit-exercise-title').focus();
+}
+countChoices.forEach(button=>button.addEventListener('click',()=>playCount(button.dataset.countChoice)));
+again.addEventListener('click',()=>playCount(currentUnit));
 const menu=document.getElementById('menu');
 menu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
