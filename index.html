@@ -34,18 +34,67 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .reference>summary{font-size:1.1em;font-weight:bold}
 .reference>summary::before{content:"+ ";font-weight:normal}
 .reference[open]>summary::before{content:"− "}
+
+.chapter-contents{margin-bottom:1.55rem;max-width:48rem}
+.chapter-contents h2{font-size:1.12em;margin-bottom:.12em}
+.chapter-contents ol{display:flex;flex-wrap:wrap;gap:.3em 2em;padding-left:1.25em;margin:0}
+.count-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.3rem,2vw,1.05rem);max-width:29rem;margin:.75rem 0 1.05rem}
+.count-choices button{font:inherit;color:inherit;background:#fff;border:1px solid #b8b7b2;border-radius:.35rem;display:grid;grid-template-rows:auto auto;justify-items:center;gap:.15em;padding:.35em .1em .45em;min-width:0;cursor:pointer}
+.count-choices button:hover,.count-choices button[aria-pressed=true]{border-color:#333;box-shadow:inset 0 -2px #333}
+.count-choices svg{display:block;width:min(100%,5.4em);height:auto;aspect-ratio:84/70}
+.choice-exercise{padding:.32em 0 0}
+.count-array{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:.15em .42em;list-style:none;padding:0;max-width:18rem;margin:.35em 0 .75em}
+.count-array svg{display:block;width:100%;height:auto;aspect-ratio:84/70}
 </style></head>
-<body><main id="contents">
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="egg-shell" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#dec1a7"/></linearGradient>
+<linearGradient id="car-paint" x2="1" y2="1"><stop stop-color="#62a785"/><stop offset=".58" stop-color="#1f7555"/><stop offset="1" stop-color="#0c452f"/></linearGradient>
+<linearGradient id="coat" x2="1" y2="1"><stop stop-color="#da6659"/><stop offset="1" stop-color="#9b2b24"/></linearGradient>
+<symbol id="count-egg" viewBox="0 0 84 70">
+ <ellipse cx="42" cy="61" rx="22" ry="3.5" fill="#222" opacity=".14"/>
+ <path d="M42 8C32 8 21 29 21 44c0 11 8 17 21 17s21-6 21-17C63 29 52 8 42 8Z" fill="url(#egg-shell)" stroke="#473c32" stroke-width="1.7"/>
+ <path d="M29 43c0-9 5-22 11-27" fill="none" stroke="#fff" stroke-width="2.6" opacity=".9" stroke-linecap="round"/>
+ <path d="M27 48c7 5 20 9 32 2" fill="none" stroke="#a98871" stroke-opacity=".35" stroke-width="1.2"/>
+ <g fill="#9d745e" opacity=".7"><circle cx="36" cy="36" r="1"/><circle cx="47" cy="31" r="1.5"/><circle cx="52" cy="43" r="1.2"/><circle cx="41" cy="47" r="1.3"/><circle cx="45" cy="39" r=".7"/><circle cx="54" cy="36" r=".7"/></g>
+</symbol>
+<symbol id="count-car" viewBox="0 0 84 70">
+ <ellipse cx="42" cy="60" rx="36" ry="3" fill="#222" opacity=".15"/>
+ <path d="M7 43c0-5 3-8 9-9l9-13c2-3 6-5 10-5h18c5 0 8 2 11 6l9 12c4 2 5 5 5 10v8l-72 1Z" fill="url(#car-paint)" stroke="#202522" stroke-width="1.7" stroke-linejoin="round"/>
+ <path d="M21 33l8-10c2-2 4-3 8-3h10v13Zm29 0V20h3c4 0 6 1 8 4l7 9Z" fill="#eef5ef" stroke="#243b31" stroke-width="1.2" stroke-linejoin="round"/>
+ <path d="M11 41h8m46 0h8M32 46h24m-10-9h5" fill="none" stroke="#e1f3df" stroke-width="1.8" stroke-linecap="round"/>
+ <path d="M6 51h11m49 0h12" stroke="#202522" stroke-width="3" stroke-linecap="round"/>
+ <g fill="#222626" stroke="#1b201d" stroke-width="1.4"><circle cx="22" cy="52" r="7"/><circle cx="63" cy="52" r="7"/></g><g fill="#e1e4dc"><circle cx="22" cy="52" r="2.7"/><circle cx="63" cy="52" r="2.7"/></g>
+</symbol>
+<symbol id="count-person" viewBox="0 0 84 70">
+ <ellipse cx="42" cy="64" rx="19" ry="2.6" fill="#222" opacity=".14"/>
+ <path d="M32 41h20l-1 20h-7l-2-12-2 12h-7Z" fill="#323131" stroke="#262222" stroke-width="1.5" stroke-linejoin="round"/>
+ <path d="M36 29c-6 1-13 6-16 13l5 4 7-7v9h20v-9l7 7 5-4c-3-7-10-12-16-13Z" fill="url(#coat)" stroke="#482824" stroke-width="1.6" stroke-linejoin="round"/>
+ <path d="m36 30 6 7 6-7m-6 7v9" fill="none" stroke="#f8c7af" stroke-width="1.4" stroke-linecap="round"/>
+ <circle cx="42" cy="18" r="10.5" fill="#e9b594" stroke="#533a31" stroke-width="1.55"/>
+ <path d="M31.8 18c-.6-7 4.5-12 10.1-12 6.4 0 10.7 4.7 10.5 10.9-4-1-8-4-9.5-5.8-2.2 3.3-6.1 5.2-11.1 6.9Z" fill="#402a25" stroke="#402a25" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M39 21c1.9 1.8 4.4 1.8 6.2 0" fill="none" stroke="#895745" stroke-width="1.2" stroke-linecap="round"/>
+ <path d="M33 61h7m4 0h7" stroke="#1e1e1e" stroke-width="3.2" stroke-linecap="round"/>
+</symbol>
+</defs></svg><main id="contents">
 <header><div class="top"><h1><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-labelledby="title"><title id="title">Well Connected</title><circle cx="9" cy="9" r="7" fill="#E63329"/><circle cx="35" cy="9" r="7" fill="#3FAE49"/><circle cx="9" cy="35" r="7" fill="#2D7DD2"/><circle cx="35" cy="35" r="7" fill="#1A1A1A"/><circle cx="22" cy="22" r="6" fill="#858585"/></svg><span>Junior Cycle Mathematics</span></h1>
 <details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Strands"><a href="#counting">1 · Counting</a><a href="#algebra-first">Algebra</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
 </header>
+<nav class="chapter-contents" aria-label="Table of contents"><h2>Contents</h2><ol><li><a href="#counting">Counting</a></li><li><a href="#algebra-first">Algebra</a></li></ol></nav>
 <section class="opening" id="counting" aria-labelledby="counting-title">
 <p class="code">Chapter 1</p>
 <h2 id="counting-title">Counting</h2>
-<p>How many dots can you see? How did you count them?</p>
-<div class="dot-model" role="img" aria-label="Two rows of three dots"><span>● ● ●</span><span>● ● ●</span></div>
-<p>You can count one at a time, or see <strong>three and three</strong>. Either way, there are six. Grouping changes how you count, not how many there are.</p>
-<details class="check"><summary>Try it: how else could you group the same dots?</summary><p>You could see three columns of two: <span class="working math">2 + 2 + 2 = 6</span>. Point to each pair as you count it.</p></details>
+<p>I bet you’re able to count. Which of these objects would you like to count?</p>
+<p class="note">Click one.</p>
+<div class="count-choices" role="group" aria-label="Choose what to count"><button type="button" data-count-choice="egg" aria-controls="exercise-egg" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg><span>Eggs</span></button><button type="button" data-count-choice="car" aria-controls="exercise-car" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg><span>Cars</span></button><button type="button" data-count-choice="person" aria-controls="exercise-person" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg><span>People</span></button></div>
+<section class="choice-exercise" id="exercise-egg" hidden aria-labelledby="exercise-title-egg"><h3 id="exercise-title-egg" tabindex="-1">How many eggs can you count?</h3>
+<ul class="count-array" role="list" aria-label="Eggs to count" style="--columns:3"><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li><li aria-label="egg"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg></li></ul>
+<details class="check"><summary>Show one way to count</summary><p>Can you see two rows of three, or three columns of two?</p><p class="working math">3 + 3 = 6<br>2 + 2 + 2 = 6</p></details></section>
+<section class="choice-exercise" id="exercise-car" hidden aria-labelledby="exercise-title-car"><h3 id="exercise-title-car" tabindex="-1">How many cars can you count?</h3>
+<ul class="count-array" role="list" aria-label="Cars to count" style="--columns:4"><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li><li aria-label="car"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg></li></ul>
+<details class="check"><summary>Show one way to count</summary><p>Count by rows of four, or by columns of two.</p><p class="working math">4 + 4 = 8<br>2 + 2 + 2 + 2 = 8</p></details></section>
+<section class="choice-exercise" id="exercise-person" hidden aria-labelledby="exercise-title-person"><h3 id="exercise-title-person" tabindex="-1">How many people can you count?</h3>
+<ul class="count-array" role="list" aria-label="People to count" style="--columns:3"><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li><li aria-label="person"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg></li></ul>
+<details class="check"><summary>Show one way to count</summary><p>Count three at a time. Try turning the picture in your head: three rows, or three columns.</p><p class="working math">3 + 3 + 3 = 9<br>3 × 3 = 9</p></details></section>
 </section>
 <section class="opening" id="algebra-first" aria-labelledby="algebra-first-title">
 <p class="code">AF.2(c) · U.3</p>
@@ -110,6 +159,16 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <footer><a href="https://curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">Official Junior Cycle Mathematics learning outcomes</a></footer></details>
 </main><button type="button" id="screen" aria-pressed="false" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="exit" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button>
 <script>
+const countChoices=[...document.querySelectorAll('[data-count-choice]')];
+countChoices.forEach(button=>button.addEventListener('click',()=>{
+ countChoices.forEach(choice=>{
+  const selected=choice===button;
+  choice.setAttribute('aria-pressed',String(selected));
+  document.getElementById(choice.getAttribute('aria-controls')).hidden=!selected;
+ });
+ const exercise=document.getElementById(button.getAttribute('aria-controls'));
+ exercise.querySelector('h3').focus();
+}));
 const menu=document.getElementById('menu');
 menu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
