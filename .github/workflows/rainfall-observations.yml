@@ -1,0 +1,59 @@
+name: Refresh rainfall observations
+on:
+  schedule:
+    - cron: '17 6,14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rainfall-observations
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Save complete daily station observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, os, re, subprocess, sys
+          from datetime import date, datetime, timedelta, timezone
+          from decimal import Decimal
+          from urllib.request import urlopen
+          endpoint = 'repos/' + os.environ['GITHUB_REPOSITORY'] + '/contents/rainfall-recent.json'
+          previous = json.loads(subprocess.check_output(['gh', 'api', endpoint]))
+          history = json.loads(base64.b64decode(previous['content']))
+          before = json.dumps(history, sort_keys=True)
+          yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
+          expected = {f'{hour:02}:00' for hour in range(24)}
+          success = 0
+          for station in ('shannon', 'gurteen', 'finner'):
+              try:
+                  with urlopen(f'https://prodapi.met.ie/observations/{station}/yesterday', timeout=15) as response:
+                      records = json.load(response)
+                  if len(records) != 24 or {r['reportTime'] for r in records} != expected:
+                      raise ValueError('incomplete hourly coverage')
+                  if any(datetime.strptime(r['date'], '%d-%m-%Y').date() != yesterday for r in records):
+                      raise ValueError('feed does not cover yesterday')
+                  amounts = [Decimal(r['rainfall'].strip()) for r in records]
+                  if any(not x.is_finite() or x < 0 for x in amounts):
+                      raise ValueError('missing or invalid rainfall')
+                  history.setdefault(station, {})[yesterday.isoformat()] = float(sum(amounts))
+                  success += 1
+              except Exception as exc:
+                  print(f'{station}: {exc}', file=sys.stderr)
+          if success == 0:
+              sys.exit('No validated station totals; keeping the previous file.')
+          cutoff = (yesterday - timedelta(days=13)).isoformat()
+          history = {s:{key:n for key,n in values.items() if re.fullmatch(r'\d{4}-\d{2}-\d{2}',key) and key >= cutoff} for s,values in history.items()}
+          if json.dumps(history, sort_keys=True) != before:
+              payload = json.dumps({
+                  'message': f'Update rainfall observations for {yesterday}',
+                  'content': base64.b64encode((json.dumps(history, sort_keys=True, indent=2)+'\n').encode()).decode(),
+                  'sha': previous['sha'],
+              })
+              subprocess.run(['gh','api','--method','PUT',endpoint,'--input','-'], input=payload, text=True, check=True, stdout=subprocess.DEVNULL)
+          PY
