@@ -70,15 +70,21 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .unit-box .count-object{height:3rem;padding:0;grid-template-rows:1.96rem 1rem;align-items:center}
 .unit-box .count-object svg{height:1.96rem;width:100%}
 .unit-box .count-index{font-size:.77em;line-height:1}
+
+.unit-box{border:0;border-radius:0;width:min(100%,26rem)}
+.unit-box .count-array{height:clamp(15.75rem,55vw,18rem)}
+.unit-box .count-array li{width:clamp(44px,21%,3.9rem)}
+.unit-box .count-object{height:3.3rem;grid-template-rows:1.75rem 1.53rem}
+.unit-box .count-object svg{height:1.75rem}
+.unit-box .count-index{font-size:clamp(1.05rem,3.8vw,1.5rem);line-height:1;font-weight:bold}
+.count-readout{display:flex;align-items:center;gap:clamp(.45rem,3vw,1.2rem);flex-wrap:wrap;border-top:1px solid #d5d5d5;max-width:26rem;padding-top:.45rem}
+.tally-label{font-size:.92em}.count-tally{min-width:5.2rem;display:flex;gap:.66rem;align-items:center}
+.tally-group{display:inline-flex;align-items:center;gap:.31rem;position:relative;padding:.16rem .15rem;min-height:1.45rem}
+.tally-group i{height:1.15rem;width:.13rem;background:#222;border-radius:.08rem}
+.tally-group .tally-fifth{position:absolute;height:.13rem;width:calc(100% + .02rem);top:50%;left:-.02rem;transform:rotate(-30deg)}
+.large-count{font-size:clamp(2rem,7vw,3rem);line-height:1;font-weight:bold;font-variant-numeric:tabular-nums}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="count-grape" viewBox="0 0 84 70">
- <g stroke="#151515" stroke-linecap="round" stroke-linejoin="round">
- <path d="M43 13c-16 0-27 11-27 25 0 15 11 25 26 25 16 0 27-11 27-25 0-15-11-25-26-25Z" fill="#fff" stroke-width="2.1"/>
- <path d="M36 17q6-3 12 0m-5-2c1-5 5-9 10-10m-9 5c-1-3-3-4-7-5" fill="none" stroke-width="1.45"/>
- <path d="M23 32q2-9 10-13m27 17c0 11-6 19-17 23m15-16-2 5m-1 2-4 5m6-11-2 4m-2 2-3 4m-1-3-3 4m1-4-3 4m-1-2-2 2m-13-3 2 2" fill="none" stroke-width=".92"/>
- </g>
-</symbol>
 <symbol id="count-strawberry" viewBox="0 0 84 70">
  <g stroke="#151515" stroke-linecap="round" stroke-linejoin="round">
  <path d="M41 16c-9-5-20-4-25 2-8 9-4 22 6 33 8 9 14 14 20 14 7 0 14-7 21-16 9-11 12-23 5-31-5-6-16-7-27-2Z" fill="#fff" stroke-width="2.1"/>
@@ -95,16 +101,18 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <section class="opening" id="counting" aria-labelledby="counting-title">
 <p class="code">Chapter 1</p>
 <h2 id="counting-title">Counting</h2>
-<p>I bet you’re able to count. Which fruit would you like to count?</p>
-<p class="note">Pick a unit. Click one kind of fruit.</p>
-<div class="count-choices" role="group" aria-label="Choose what to count"><button type="button" data-count-choice="grape" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-grape"/></svg><span>Grapes</span></button><button type="button" data-count-choice="strawberry" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-strawberry"/></svg><span>Strawberries</span></button></div>
-<section class="choice-exercise" id="unit-exercise" hidden aria-labelledby="unit-exercise-title">
-<h3 id="unit-exercise-title" tabindex="-1">Count them</h3>
-<p id="unit-label"></p>
-<p>Tap each object once. Say the numbers as you go.</p>
-<div class="unit-box"><ul class="count-array" id="unit-array" role="list"></ul></div>
+<section class="choice-exercise" id="unit-exercise" aria-labelledby="unit-exercise-title">
+<h3 id="unit-exercise-title" tabindex="-1">Help me count the strawberries.</h3>
+<p>Click to count. One strawberry is one unit.</p>
+<div class="unit-box"><ul class="count-array" id="unit-array" role="list" aria-label="Strawberries to count"></ul></div>
+<div class="count-readout">
+ <div class="tally-label">Tally</div>
+ <div id="count-tally" class="count-tally" aria-hidden="true"></div>
+ <div class="large-count" id="large-count" aria-hidden="true">0</div>
+</div>
 <p class="unit-total" id="unit-total" aria-live="polite"></p>
 <button type="button" class="count-again" id="count-again" hidden>Count another group</button>
+<noscript><p>Turn on JavaScript to try the counting activity.</p></noscript>
 </section>
 </section>
 <section class="opening" id="algebra-first" aria-labelledby="algebra-first-title">
@@ -170,58 +178,59 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <footer><a href="https://curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">Official Junior Cycle Mathematics learning outcomes</a></footer></details>
 </main><button type="button" id="screen" aria-pressed="false" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="exit" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button>
 <script>
-const units=Object.freeze({grape:['grape','grapes'],strawberry:['strawberry','strawberries']});
-function makeCountRound(key,random=Math.random){
- if(!Object.hasOwn(units,key))return null;
- const [single,plural]=units[key];
- const size=4+Math.floor(random()*4);
- const positions=[[34,24],[66,24],[18,50],[50,50],[82,50],[34,76],[66,76]];
- const cells=[0,1,2,3,4,5,6];
+function makeCountRound(random=Math.random){
+ const size=6+Math.floor(random()*4);
+ const positions=[[18,20],[50,20],[82,20],[18,50],[50,50],[82,50],[18,80],[50,80],[82,80]];
+ const cells=[0,1,2,3,4,5,6,7,8];
  for(let i=cells.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]];}
- const layout=cells.slice(0,size).sort((a,b)=>a-b).map(i=>({x:positions[i][0]+(random()-.5)*3,y:positions[i][1]+(random()-.5)*2.5}));
+ const layout=cells.slice(0,size).sort((a,b)=>a-b).map(i=>({x:positions[i][0]+(random()-.5)*5,y:positions[i][1]+(random()-.5)*8}));
  const seen=new Set();
- return {single,plural,size,layout,tap(index){
+ return {size,layout,tap(index){
   if(!Number.isInteger(index)||index<0||index>=size||seen.has(index))return null;
   seen.add(index);return {count:seen.size,done:seen.size===size};
  }};
 }
-const countChoices=[...document.querySelectorAll('[data-count-choice]')];
-const countBox=document.getElementById('unit-array'), countSection=document.getElementById('unit-exercise');
-const total=document.getElementById('unit-total'), again=document.getElementById('count-again');
-let currentUnit=null;
-function playCount(key){
- const round=makeCountRound(key);
- if(!round)return;
- currentUnit=key;
- countChoices.forEach(choice=>choice.setAttribute('aria-pressed',String(choice.dataset.countChoice===key)));
- countSection.hidden=false;again.hidden=true;total.textContent='';
- document.getElementById('unit-exercise-title').textContent='Count the '+round.plural+' by tapping.';
- document.getElementById('unit-label').textContent='Your unit: one '+round.single+'.';
- countBox.setAttribute('aria-label',round.plural+' to count');
+function tallyGroups(n){return [Math.min(5,n),Math.max(0,n-5)].filter(Boolean);}
+const countBox=document.getElementById('unit-array'), tally=document.getElementById('count-tally');
+const total=document.getElementById('unit-total'), again=document.getElementById('count-again'), big=document.getElementById('large-count');
+function showTally(n){
+ tally.replaceChildren();
+ for(const value of tallyGroups(n)){
+  const group=document.createElement('span');group.className='tally-group';
+  for(let i=0;i<Math.min(value,4);i++){const stroke=document.createElement('i');group.append(stroke);}
+  if(value===5){const cross=document.createElement('i');cross.className='tally-fifth';group.append(cross);}
+  tally.append(group);
+ }
+ big.textContent=String(n);
+}
+function playCount(moveFocus){
+ const round=makeCountRound();
+ again.hidden=true;total.textContent='';
+ showTally(0);
  countBox.replaceChildren();
  for(let i=0;i<round.size;i++){
   const item=document.createElement('li'), obj=document.createElement('button');
-  const spot=round.layout[i];
-  item.style.left=spot.x+'%';item.style.top=spot.y+'%';
+  const spot=round.layout[i];item.style.left=spot.x+'%';item.style.top=spot.y+'%';
   obj.type='button';obj.className='count-object';
-  obj.setAttribute('aria-label',round.single+' at position '+(i+1)+', not yet counted');
+  obj.setAttribute('aria-label','Strawberry at position '+(i+1)+', not yet counted');
   obj.setAttribute('aria-pressed','false');
-  obj.innerHTML='<svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-'+key+'"/></svg><span class="count-index" aria-hidden="true"></span>';
+  obj.innerHTML='<svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-strawberry"/></svg><span class="count-index" aria-hidden="true"></span>';
   obj.addEventListener('click',()=>{
    const state=round.tap(i);
    if(!state)return;
    obj.setAttribute('aria-pressed','true');
-   obj.setAttribute('aria-label',round.single+' at position '+(i+1)+', counted as '+state.count);
+   obj.setAttribute('aria-label','Strawberry at position '+(i+1)+', counted as '+state.count);
    obj.querySelector('.count-index').textContent=String(state.count);
-   total.textContent=state.done?'Well done, you can count! You counted '+state.count+' '+round.plural+'.':String(state.count);
+   showTally(state.count);
+   total.textContent=state.done?'Well done, you can count! You counted '+state.count+' strawberries.':state.count+' counted.';
    if(state.done)again.hidden=false;
   });
   item.append(obj);countBox.append(item);
  }
- document.getElementById('unit-exercise-title').focus();
+ if(moveFocus)document.getElementById('unit-exercise-title').focus();
 }
-countChoices.forEach(button=>button.addEventListener('click',()=>playCount(button.dataset.countChoice)));
-again.addEventListener('click',()=>playCount(currentUnit));
+again.addEventListener('click',()=>playCount(true));
+playCount(false);
 const menu=document.getElementById('menu');
 menu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
