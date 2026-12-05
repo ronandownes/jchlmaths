@@ -111,6 +111,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
  <div class="large-count" id="large-count" aria-hidden="true">0</div>
 </div>
 <p class="unit-total" id="unit-total" aria-live="polite"></p>
+<p class="note" id="counting-note" hidden>Each tally mark stands for one strawberry. A <strong>numeral</strong> is a written way to show a number, like <strong>7</strong>. The last number you say tells you how many there are.</p>
 <button type="button" class="count-again" id="count-again" hidden>Count another group</button>
 <noscript><p>Turn on JavaScript to try the counting activity.</p></noscript>
 </section>
@@ -192,6 +193,7 @@ function makeCountRound(random=Math.random){
 }
 function tallyGroups(n){return [Math.min(5,n),Math.max(0,n-5)].filter(Boolean);}
 const countBox=document.getElementById('unit-array'), tally=document.getElementById('count-tally');
+const countingNote=document.getElementById('counting-note');
 const total=document.getElementById('unit-total'), again=document.getElementById('count-again'), big=document.getElementById('large-count');
 function showTally(n){
  tally.replaceChildren();
@@ -205,7 +207,7 @@ function showTally(n){
 }
 function playCount(moveFocus){
  const round=makeCountRound();
- again.hidden=true;total.textContent='';
+ again.hidden=true;countingNote.hidden=true;total.textContent='';
  showTally(0);
  countBox.replaceChildren();
  for(let i=0;i<round.size;i++){
@@ -223,7 +225,7 @@ function playCount(moveFocus){
    obj.querySelector('.count-index').textContent=String(state.count);
    showTally(state.count);
    total.textContent=state.done?'Well done, you can count! You counted '+state.count+' strawberries.':state.count+' counted.';
-   if(state.done)again.hidden=false;
+   if(state.done){again.hidden=false;countingNote.hidden=false;}
   });
   item.append(obj);countBox.append(item);
  }
