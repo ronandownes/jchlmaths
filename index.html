@@ -163,22 +163,19 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p class="lesson-kicker">Statistics · Reading data</p>
 <h2 id="descriptive-statistics-title">Descriptive Statistics</h2>
 <section id="recent-rainfall" aria-labelledby="recent-rainfall-title">
-<h3 id="recent-rainfall-title">What was the rainfall like at our local weather station in the last six days?</h3>
-<p>Think about the last six days. Which day felt wettest? Did it rain yesterday? Pick your county and check a station. A station measures rainfall at one place, not across the whole county.</p>
+<h3 id="recent-rainfall-title">What was the rainfall like at our local weather station over the last six published months?</h3>
+<p>Pick your county and check a station. Which month was wettest? Which was driest? How much greater was the rainfall in the wettest month?</p>
 <p><label for="rain-county"><strong>Pick your county:</strong></label>
 <select id="rain-county"><option value="shannon">Clare</option><option value="gurteen">Tipperary</option><option value="finner">Donegal</option></select></p>
 <p id="recent-rain-label" aria-live="polite"></p>
 <figure class="rain-figure"><svg id="recent-rain-chart" viewBox="0 0 480 252" role="img" aria-labelledby="recent-chart-title recent-chart-desc"></svg></figure>
-<p class="note"><strong>0 mm</strong> means a measurement of zero. <strong>No data</strong> means we don’t have a reading. The newest readings are provisional totals of 24 hourly observations, from midnight to midnight UTC. A day without all 24 readings is left blank.</p>
-<details class="rain-reveal"><summary>Try a complete six-day example</summary>
-<p>These are real daily archive readings for 26–31 October 2026. Can you spot a recorded zero? Which day was wettest?</p>
-<figure class="rain-figure"><svg id="archive-rain-chart" viewBox="0 0 480 252" role="img" aria-labelledby="archive-chart-title archive-chart-desc"></svg></figure>
-</details>
+<details class="rain-reveal"><summary>Read the chart as a table</summary><table class="rain-table"><caption>Monthly rainfall in millimetres</caption><thead><tr><th scope="col">Month</th><th scope="col">Rainfall (mm)</th></tr></thead><tbody id="rain-monthly-rows"></tbody></table></details>
+<p class="note">The chart uses the latest six complete months available for all three stations. Met Éireann publishes station totals after the month ends; the dates above show exactly what’s included. Change county to compare the same months on the same scale.</p>
 <h4>What was the rainfall like across Ireland?</h4>
-<p>One station can’t answer that. <a href="#ireland-rainfall-comparison">Compare Shannon with Ireland using the same six months of national data</a>. For a national answer about the last six days, we’d need national data for those same days.</p>
-<details class="check"><summary>What does the computer do? What do we do?</summary><p>We’ll learn to add readings and work out an average by hand on a small example. For a large dataset, the computer can do those sums. We decide what to combine, check that the dates and units match, and explain what the result tells us.</p><p>Try asking: “What was the average rainfall yesterday at the five weather stations nearest our school?” Add the five readings in millimetres and divide by five. That describes those five stations, not all of Ireland.</p></details>
-<details class="check" id="weather-api"><summary>How does the book get the readings?</summary><p>An <strong>API</strong> is a way for one program to ask another program for information. The book asks Met Éireann’s API for a station’s hourly readings. The reply is structured data, not a finished chart. The book checks the readings, adds them to get a daily total, and draws the chart.</p></details>
-<p class="note">Data © Met Éireann, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://data.gov.ie/dataset/yesterdays-weather-shannon-airport">Hourly station observations</a> summed by date; <a href="https://www.met.ie/climate/available-data">daily archive</a> shown separately because the day boundary may differ.</p>
+<p>A station measures rainfall in one place. For Ireland as a whole, we need nationwide data. <a href="#ireland-rainfall-comparison">Try the Shannon versus Ireland example below</a>, which uses a separate six-month period where both series are available.</p>
+<details class="check"><summary>What does the computer do? What do we do?</summary><p>We’ll learn to add readings and work out an average by hand on a small example. For a large dataset, the computer can do those sums. We decide what to combine, check that the dates and units match, and explain what the result tells us.</p><p>Try asking: “What was the average rainfall last month at the five weather stations nearest our school?” Add the five readings in millimetres and divide by five. That describes those five stations, not all of Ireland.</p></details>
+<details class="check" id="weather-api"><summary>How does the book get the readings?</summary><p>An <strong>API</strong> is a way for one program to ask another program for information. For this chart, a scheduled job downloads Met Éireann’s published station files, checks which months are complete, and saves the values in a smaller data file. The book reads that file and draws the chart.</p></details>
+<p class="note">Data © Met Éireann, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Monthly station files: <a href="https://clidata.met.ie/cli/climate_data/webdata/mly518.csv">Shannon</a>, <a href="https://clidata.met.ie/cli/climate_data/webdata/mly1475.csv">Gurteen</a> and <a href="https://clidata.met.ie/cli/climate_data/webdata/mly2075.csv">Finner</a>.</p>
 </section>
 <h3 id="ireland-rainfall-comparison">Rainfall: from Shannon to Ireland</h3>
 <p>Descriptive statistics helps us describe what the data shows. Start with one weather station: Shannon Airport.</p><details class="check"><summary>What is aggregation?</summary><p>Aggregation means combining measurements into a summary. For a monthly total at one station, add the daily rainfall amounts. To describe Ireland, take an average across equal-sized grid cells. Adding rainfall depths from different locations would not tell you an average depth.</p></details>
@@ -342,55 +339,39 @@ if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
 </script>
 <script>
 (() => {
- const seeds={"shannon":{"2026-12-04":0.16},"gurteen":{"2026-12-04":0.51},"finner":{"2026-12-04":0.1}};
- const samples={shannon:[7.1,7.4,0.3,0,0,0.5],gurteen:[13.8,7.1,2.3,0,0,1.5],finner:[10.8,8.2,4.7,0,3.2,4.3]};
+ let data={"periods":["2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"stations":{"shannon":[67.3,106.5,11.3,78,76,121.5],"gurteen":[53.9,99.3,4.7,83.1,86.6,110.3],"finner":[77.1,109.2,58.7,78.7,124.1,177.3]}};
  const stations={shannon:"Shannon Airport, Co. Clare",gurteen:"Gurteen, Co. Tipperary",finner:"Finner, Co. Donegal"};
- const fmt=new Intl.DateTimeFormat("en-IE",{day:"numeric",month:"short",timeZone:"UTC"});
+ const fmt=new Intl.DateTimeFormat("en-IE",{month:"short",year:"numeric",timeZone:"UTC"});
  const picker=document.getElementById("rain-county");
  const NS="http://www.w3.org/2000/svg";
- const now=new Date();
- const end=new Date(now.getTime()); end.setUTCHours(0,0,0,0);
- const dates=Array.from({length:6},(_,i)=>new Date(end.getTime()-(6-i)*86400000));
- const keys=dates.map(x=>x.toISOString().slice(0,10));
- function plot(id,prefix,title,labels,values,minTop){
-  const svg=document.getElementById(id); svg.replaceChildren();
-  const add=(tag,attrs,content)=>{const a=document.createElementNS(NS,tag); for(const [k,v] of Object.entries(attrs)) a.setAttribute(k,v); if(content!==undefined)a.textContent=content;svg.append(a);};
-  const any=values.filter(Number.isFinite), raw=Math.max(minTop,...any);
-  const step=Math.max(1,Math.ceil(raw/4)), top=step*4, base=213, height=166;
-  add("title",{id:prefix+"-chart-title"},title);
-  add("desc",{id:prefix+"-chart-desc"},labels.map((l,i)=>l+": "+(values[i]===null?"No data":values[i]+" mm")).join("; "));
-  add("text",{x:51,y:18,fill:"currentColor"},"Rainfall (mm)");
-  for(let i=0;i<=4;i++){const y=base-i*height/4;add("line",{x1:51,y1:y,x2:466,y2:y,stroke:"currentColor",opacity:i?.18:.7});add("text",{x:45,y:y+4,"text-anchor":"end",fill:"currentColor"},String(step*i));}
-  values.forEach((v,i)=>{const x=51+(i+.5)*(415/values.length);
-   if(v>0){const h=v/top*height;add("rect",{x:x-22,y:base-h,width:44,height:h,fill:"#2D7DD2"});}
-   add("text",{x,y:v===null?base-9:base-v/top*height-7,"text-anchor":"middle",fill:"currentColor"},v===null?"No data":String(v));
-   add("text",{x,y:237,"text-anchor":"middle",fill:"currentColor"},labels[i]);
-  });
+ const number=new Intl.NumberFormat("en-IE",{maximumFractionDigits:1});
+ function valid(m){
+  if(!Array.isArray(m?.periods)||m.periods.length!==6)return false;
+  const months=m.periods.map(p=>{const x=/^(\d{4})-(0[1-9]|1[0-2])$/.exec(p);return x?Number(x[1])*12+Number(x[2]):NaN;});
+  const now=new Date(),current=now.getUTCFullYear()*12+now.getUTCMonth()+1;
+  return months.every((m,i)=>Number.isFinite(m)&&m<current&&(!i||m===months[i-1]+1))&&Object.keys(stations).every(k=>Array.isArray(m.stations?.[k])&&m.stations[k].length===6&&m.stations[k].every(v=>Number.isFinite(v)&&v>=0));
  }
  function render(){
-  const k=picker.value;
-  document.getElementById("recent-rain-label").textContent=stations[k]+" · "+fmt.format(dates[0])+" to "+fmt.format(dates[dates.length - 1]);
-  plot("recent-rain-chart","recent","Six completed days at "+stations[k],dates.map(d=>fmt.format(d)),keys.map(d=>seeds[k][d]??null),4);
-  plot("archive-rain-chart","archive","October archive at "+stations[k],["26 Oct","27 Oct","28 Oct","29 Oct","30 Oct","31 Oct"],samples[k],9);
+  const k=picker.value, svg=document.getElementById("recent-rain-chart");
+  const values=data.stations[k], labels=data.periods.map(m=>fmt.format(new Date(m+"-01T00:00:00Z")));
+  document.getElementById("recent-rain-label").textContent=stations[k]+" · "+labels[0]+" to "+labels.at(-1);
+  svg.replaceChildren();
+  const add=(tag,attrs,content)=>{const a=document.createElementNS(NS,tag);for(const [key,value] of Object.entries(attrs)) a.setAttribute(key,value);if(content!==undefined)a.textContent=content;svg.append(a);};
+  const step=Math.max(10,Math.ceil(Math.max(...Object.values(data.stations).flat())/40)*10), top=step*4, base=213, height=166;
+  add("title",{id:"recent-chart-title"},"Monthly rainfall in millimetres at "+stations[k]);
+  add("desc",{id:"recent-chart-desc"},labels.map((l,i)=>l+": "+number.format(values[i])+" mm").join("; "));
+  add("text",{x:51,y:18,fill:"currentColor"},"Rainfall (mm)");
+  for(let i=0;i<=4;i++){const y=base-i*height/4;add("line",{x1:51,y1:y,x2:466,y2:y,stroke:"currentColor",opacity:i?.18:.7});add("text",{x:45,y:y+4,"text-anchor":"end",fill:"currentColor"},String(step*i));}
+  const rows=document.getElementById("rain-monthly-rows");rows.replaceChildren();
+  values.forEach((v,i)=>{const x=51+(i+.5)*(415/values.length),h=v/top*height;
+   if(v>0)add("rect",{x:x-22,y:base-h,width:44,height:h,fill:"#174b91"});
+   add("text",{x,y:base-h-7,"text-anchor":"middle",fill:"currentColor"},number.format(v));
+   add("text",{x,y:237,"text-anchor":"middle",fill:"currentColor"},labels[i].split(" ")[0]);
+   const row=document.createElement("tr"),th=document.createElement("th"),td=document.createElement("td");
+   th.setAttribute("scope","row");th.textContent=labels[i];td.textContent=number.format(v);row.append(th,td);rows.append(row);
+  });
  }
- function merge(data){
-  for(const k of Object.keys(stations)) for(const day of keys) {
-   const n=data?.[k]?.[day];if(Number.isFinite(n)&&n>=0)seeds[k][day]=n;
-  }
- }
- async function yesterday(k){
-  try{
-   const r=await fetch("https://prodapi.met.ie/observations/"+k+"/yesterday",{signal:AbortSignal.timeout(6000)});
-   if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||rows.length!==24)return;
-   const parts=rows[0].date?.split("-");if(parts?.length!==3)return;
-   const day=parts.reverse().join("-");if(!keys.includes(day))return;
-   const expected=new Set(Array.from({length:24},(_,i)=>String(i).padStart(2,"0")+":00"));
-   let total=0; for(const row of rows){const raw=String(row.rainfall??"").trim();const n=Number(raw);if(!expected.delete(row.reportTime)||row.date!==rows[0].date||!raw||!Number.isFinite(n)||n<0)return;total+=n;}
-   seeds[k][day]=Math.round(total*100)/100;render();
-  }catch{}
- }
- picker.addEventListener("change",render); render();
- fetch("https://raw.githubusercontent.com/ronandownes/jcmaths/main/rainfall-recent.json",{signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():null).then(data=>{merge(data);render();}).catch(()=>{});
- Object.keys(stations).forEach(yesterday);
+ picker.addEventListener("change",render);render();
+ fetch("https://raw.githubusercontent.com/ronandownes/jcmaths/main/rainfall-monthly.json",{signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():null).then(m=>{if(valid(m)&&m.periods.at(-1)>=data.periods.at(-1)){data=m;render();}}).catch(()=>{});
 })();
 </script></body></html>
