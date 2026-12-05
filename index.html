@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junior Cycle Mathematics · Higher Level</title>
+<meta name="description" content="An editable map of the Junior Cycle Mathematics learning outcomes, with the first lesson on sample spaces and counting.">
+<style>
+:root{color-scheme:light;--ink:#131313;--paper:#fff;--blue:#00f;--red:#b00000;--line:#d7d7d7}
+*{box-sizing:border-box}html{background:var(--paper)}body{margin:0;color:var(--ink);font:clamp(1rem,2.2vw,1.22rem)/1.5 "Latin Modern Roman", "STIX Two Text", Georgia,serif}
+main{width:min(100%,65rem);min-height:100svh;margin:auto;padding:clamp(1rem,4vw,2.7rem) clamp(1.05rem,5vw,3rem) 2.5rem;overflow-wrap:anywhere}
+header{margin-bottom:1.55rem;padding-bottom:.9rem;border-bottom:1px solid var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:.45rem}
+h1{display:flex;min-width:0;gap:.34em;align-items:center;font-size:clamp(1.75rem,6.6vw,3.55rem);line-height:1.08;margin:.12em 0}
+h1 span{min-width:0}.mark{width:.82em;height:.82em;flex:none}.level{font-size:clamp(1.4rem,4.2vw,2.22rem);margin:.1em 0 0}
+h2{font-size:clamp(1.35rem,4vw,2rem);margin:0 0 .45rem}h3{margin:0;font-size:1.13em}h4{margin:.85em 0 .2em;font-size:1.08em}
+a{color:inherit;text-underline-offset:.16em}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+p{margin:.45em 0}.note{font-size:.89em}.strand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 2rem;margin-top:1.4rem}.strand{min-width:0;scroll-margin-top:.8rem;border-top:1px solid var(--ink);padding-top:.55rem}
+.strand>p{margin:.12rem 0 .5rem}.outcomes{list-style:none;padding:0;margin:0}.outcomes>li{border-bottom:1px solid var(--line);scroll-margin-top:.8rem}.outcomes>li:last-child{border:0}
+summary{cursor:pointer}.outcomes summary{display:grid;grid-template-columns:3em minmax(0,1fr) 1em;align-items:baseline;gap:.3em;padding:.35rem 0;list-style:none}
+summary::-webkit-details-marker{display:none}.outcomes summary::after{content:"+";text-align:right}.outcomes details[open]>summary::after{content:"−"}.outcomes summary:hover .label{text-decoration:underline}
+.code{font-size:.82em;font-variant-numeric:tabular-nums}.outcome-body{padding:0 0 .7rem 0}.outcome-body>p{margin-top:0}
+.menu{position:relative;flex:none}.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px}.menu svg{width:18px;height:18px}.menu nav{position:absolute;z-index:2;right:0;top:100%;width:min(14em,85vw);padding:.4em;background:white;border:1px solid var(--ink)}.menu nav a{display:block;padding:.25em .4em}
+.arrangements{display:flex;flex-wrap:wrap;gap:.22em .55em;font-size:.96em}.arrangements span{padding:.02em .18em}.rugby span{border-bottom:1px solid var(--line)}.working{color:var(--blue)}.math{white-space:normal;font-variant-numeric:lining-nums}.check summary{list-style:none;text-decoration:underline;text-underline-offset:.15em}
+footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin-top:1.7rem}
+#screen{position:fixed;right:.3rem;bottom:.3rem;height:44px;width:44px;display:grid;place-items:center;color:inherit;background:white;border:0;cursor:pointer}#screen[hidden]{display:none}#screen svg{width:17px;height:17px}#screen[aria-pressed=true] .enter,#screen[aria-pressed=false] .exit{display:none}
+@media(max-width:680px){.strand-grid{grid-template-columns:1fr}}
+@media print{main{width:auto;padding:0}.menu,#screen{display:none!important}.strand{break-inside:avoid}}
+</style></head>
+<body><main id="contents">
+<header><div class="top"><h1><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-labelledby="title"><title id="title">Well Connected</title><circle cx="9" cy="9" r="7" fill="#E63329"/><circle cx="35" cy="9" r="7" fill="#3FAE49"/><circle cx="9" cy="35" r="7" fill="#2D7DD2"/><circle cx="35" cy="35" r="7" fill="#1A1A1A"/><circle cx="22" cy="22" r="6" fill="#858585"/></svg><span>Junior Cycle Mathematics</span></h1>
+<details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Strands"><a href="#contents">Contents</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
+<p class="level">Higher Level</p></header>
+<h2>Learning outcomes</h2>
+<p class="note">Select an outcome to read a short teaching summary. The codes follow the specification; the wording here is a working draft.</p>
+<div class="strand-grid"><section class="strand" id="unifying" aria-labelledby="unifying-title"><h3 id="unifying-title">Unifying strand</h3><p class="note">Ideas that run through every chapter</p><ul class="outcomes"><li id="u-1"><details><summary><span class="code">U.1</span><span class="label">Know the building blocks</span></summary><div class="outcome-body"><p>Explain the key ideas and methods in each strand.</p></div></details></li>
+<li id="u-2"><details><summary><span class="code">U.2</span><span class="label">Choose and use a procedure</span></summary><div class="outcome-body"><p>Carry out the method accurately and choose it when it suits the problem.</p></div></details></li>
+<li id="u-3"><details><summary><span class="code">U.3</span><span class="label">Understand equality</span></summary><div class="outcome-body"><p>Read an equals sign as a statement that both expressions have the same value.</p></div></details></li>
+<li id="u-4"><details><summary><span class="code">U.4</span><span class="label">Switch representations</span></summary><div class="outcome-body"><p>Show the same idea with numbers, algebra, a graph, a physical model or words. Compare what each version makes visible.</p></div></details></li>
+<li id="u-5"><details><summary><span class="code">U.5</span><span class="label">Connect mathematical ideas</span></summary><div class="outcome-body"><p>Spot links within a topic and across strands.</p></div></details></li>
+<li id="u-6"><details><summary><span class="code">U.6</span><span class="label">Connect maths to the world</span></summary><div class="outcome-body"><p>Find where a mathematical idea helps explain something outside the classroom.</p></div></details></li>
+<li id="u-7"><details><summary><span class="code">U.7</span><span class="label">Make sense of a problem</span></summary><div class="outcome-body"><p>Work out what is given, what is asked, and how to express the situation mathematically.</p></div></details></li>
+<li id="u-8"><details><summary><span class="code">U.8</span><span class="label">Choose a way in</span></summary><div class="outcome-body"><p>Break a problem into smaller pieces and make useful assumptions when needed.</p></div></details></li>
+<li id="u-9"><details><summary><span class="code">U.9</span><span class="label">Interpret an answer</span></summary><div class="outcome-body"><p>Return to the original question and explain what the result means.</p></div></details></li>
+<li id="u-10"><details><summary><span class="code">U.10</span><span class="label">Check and compare solutions</span></summary><div class="outcome-body"><p>Check whether an answer is reasonable. Compare methods and explain what a model leaves out.</p></div></details></li>
+<li id="u-11"><details><summary><span class="code">U.11</span><span class="label">Spot a pattern and conjecture</span></summary><div class="outcome-body"><p>Use particular examples to suggest a general rule.</p></div></details></li>
+<li id="u-12"><details><summary><span class="code">U.12</span><span class="label">Build and test a proof</span></summary><div class="outcome-body"><p>Give reasons that hold in all cases, and check if someone else’s argument works.</p></div></details></li>
+<li id="u-13"><details><summary><span class="code">U.13</span><span class="label">Communicate your maths</span></summary><div class="outcome-body"><p>Make your reasoning and conclusion clear using precise words and notation.</p></div></details></li></ul></section>
+<section class="strand" id="number" aria-labelledby="number-title"><h3 id="number-title">Number</h3><p class="note">Numbers, operations and comparisons</p><ul class="outcomes"><li id="n-1"><details><summary><span class="code">N.1</span><span class="label">Numbers and operations</span></summary><div class="outcome-body"><p>Model and calculate with numbers. Use arithmetic and index rules; find factors, multiples and primes; round answers and work with standard form.</p></div></details></li>
+<li id="n-2"><details><summary><span class="code">N.2</span><span class="label">Fractions, percentages and money</span></summary><div class="outcome-body"><p>Move between fractions, decimals and percentages. Apply ratio and proportion to money problems, including tax, interest and profit.</p></div></details></li>
+<li id="n-3"><details><summary><span class="code">N.3</span><span class="label">Proportionality</span></summary><div class="outcome-body"><p>Decide whether an absolute or relative comparison helps. Use proportional reasoning in contexts such as exchange rates and speed.</p></div></details></li>
+<li id="n-4"><details><summary><span class="code">N.4</span><span class="label">Number patterns</span></summary><div class="outcome-body"><p>Continue a pattern and compare how a table or graph shows it.</p></div></details></li>
+<li id="n-5"><details><summary><span class="code">N.5</span><span class="label">Sets</span></summary><div class="outcome-body"><p>Describe sets by a list, a rule or a diagram. Use set notation to combine, compare or separate their elements.</p></div></details></li></ul></section>
+<section class="strand" id="geometry" aria-labelledby="geometry-title"><h3 id="geometry-title">Geometry and trigonometry</h3><p class="note">Measures, shapes and space</p><ul class="outcomes"><li id="gt-1"><details><summary><span class="code">GT.1</span><span class="label">Units and time</span></summary><div class="outcome-body"><p>Choose suitable units and calculate with measurements and time.</p></div></details></li>
+<li id="gt-2"><details><summary><span class="code">GT.2</span><span class="label">Shapes and solids</span></summary><div class="outcome-body"><p>Use scale and nets. Find perimeter, area, volume and surface area, including with composite figures.</p></div></details></li>
+<li id="gt-3"><details><summary><span class="code">GT.3</span><span class="label">Constructions and proof</span></summary><div class="outcome-body"><p>Make the required constructions; use the relevant axioms, theorems and converses, and explain why geometric claims hold.</p></div></details></li>
+<li id="gt-4"><details><summary><span class="code">GT.4</span><span class="label">Trigonometry</span></summary><div class="outcome-body"><p>Use sine, cosine and tangent in right-angled triangles. Work backwards from a ratio to an angle.</p></div></details></li>
+<li id="gt-5"><details><summary><span class="code">GT.5</span><span class="label">Coordinate geometry</span></summary><div class="outcome-body"><p>Use coordinates, distances, midpoints, slopes and equations of lines to reason about points and line segments.</p></div></details></li>
+<li id="gt-6"><details><summary><span class="code">GT.6</span><span class="label">Transformations</span></summary><div class="outcome-body"><p>Draw and recognise translations, rotations and reflections, and identify lines of symmetry.</p></div></details></li></ul></section>
+<section class="strand" id="algebra" aria-labelledby="algebra-title"><h3 id="algebra-title">Algebra and functions</h3><p class="note">Patterns, expressions and relationships</p><ul class="outcomes"><li id="af-1"><details><summary><span class="code">AF.1</span><span class="label">Patterns and relationships</span></summary><div class="outcome-body"><p>Use tables, graphs, words or algebra to describe a pattern and distinguish types of change.</p></div></details></li>
+<li id="af-2"><details><summary><span class="code">AF.2</span><span class="label">Variables and expressions</span></summary><div class="outcome-body"><p>Let letters stand for numbers, substitute values and use equality to make sense of equations.</p></div></details></li>
+<li id="af-3"><details><summary><span class="code">AF.3</span><span class="label">Operate on expressions</span></summary><div class="outcome-body"><p>Simplify, expand, divide or factorise the forms specified for the course.</p></div></details></li>
+<li id="af-4"><details><summary><span class="code">AF.4</span><span class="label">Solve equations and inequalities</span></summary><div class="outcome-body"><p>Use algebra, graphs and other strategies to solve the specified linear, quadratic and simultaneous equations and linear inequalities.</p></div></details></li>
+<li id="af-5"><details><summary><span class="code">AF.5</span><span class="label">Build a quadratic from its roots</span></summary><div class="outcome-body"><p>Construct a quadratic equation when its integer roots are given.</p></div></details></li>
+<li id="af-6"><details><summary><span class="code">AF.6</span><span class="label">Change the subject</span></summary><div class="outcome-body"><p>Rearrange a formula so the required variable is on its own.</p></div></details></li>
+<li id="af-7"><details><summary><span class="code">AF.7</span><span class="label">Functions and graphs</span></summary><div class="outcome-body"><p>Interpret functions in different forms. Use graphs to estimate solutions and explain what the shape tells you.</p></div></details></li></ul></section>
+<section class="strand" id="statistics" aria-labelledby="statistics-title"><h3 id="statistics-title">Statistics and probability</h3><p class="note">Experiments, chances and data</p><ul class="outcomes"><li id="sp-1"><details><summary><span class="code">SP.1</span><span class="label">Sample spaces and counting</span></summary><div class="outcome-body"><p>List the possible outcomes systematically. Use trees or two-way tables where they fit, and multiply the choices across stages when the branch counts match.</p><section aria-labelledby="sample-spaces-title"><h4 id="sample-spaces-title">List first. Then multiply.</h4>
+<p>Toss a coin three times. List the outcomes in order so you can check none is missing.</p>
+<div class="arrangements" role="list" aria-label="All eight sequences of heads and tails"><span role="listitem">HHH</span><span role="listitem">HHT</span><span role="listitem">HTH</span><span role="listitem">HTT</span><span role="listitem">THH</span><span role="listitem">THT</span><span role="listitem">TTH</span><span role="listitem">TTT</span></div>
+<p>There are two choices at every toss, so there are <span class="math">2 × 2 × 2 = 8</span> outcomes.</p>
+<p>Now arrange a rugby boot (B), a ball (R) and a gumshield (G). Pick the first object, then place the other two. Unlike the coin, you can’t use the same object twice.</p>
+<div class="arrangements rugby" role="list" aria-label="All six arrangements of three rugby objects, paired by first object"><span role="listitem">BRG · BGR</span><span role="listitem">RBG · RGB</span><span role="listitem">GBR · GRB</span></div>
+<p><strong>Count the choices. Multiply across the stages.</strong> There are 3 choices, then 2, then 1.</p>
+<p class="working"><span class="math">3 × 2 × 1 = 6</span></p>
+<p>Each row you make is an outcome. All six together are the sample space.</p>
+<details class="check"><summary>Try it: add a scrum cap. How many orders now?</summary><p class="working math">4 × 3 × 2 × 1 = 24</p><p>Four choices for the first place; one fewer choice at each step.</p></details></section></div></details></li>
+<li id="sp-2"><details><summary><span class="code">SP.2</span><span class="label">Probability and relative frequency</span></summary><div class="outcome-body"><p>Describe chances on a scale from 0 to 1. Count equally likely outcomes to find a probability, or use repeated trials to estimate it.</p></div></details></li>
+<li id="sp-3"><details><summary><span class="code">SP.3</span><span class="label">Statistical investigation</span></summary><div class="outcome-body"><p>Ask a statistical question, gather and classify data, choose displays and summaries, then interpret the results and their limitations.</p></div></details></li></ul></section></div>
+<footer><a href="https://curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">Official Junior Cycle Mathematics learning outcomes</a></footer>
+</main><button type="button" id="screen" aria-pressed="false" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="exit" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button>
+<script>
+const menu=document.getElementById('menu');
+menu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
+function openAnchor(){
+ const current=document.getElementById(location.hash.slice(1));
+ if(current?.matches('.outcomes li')){current.querySelector('details').open=true;current.scrollIntoView();}
+}
+window.addEventListener('hashchange',openAnchor);openAnchor();
+const screen=document.getElementById('screen');
+if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+ screen.hidden=false;
+ const sync=()=>{const active=Boolean(document.fullscreenElement),label=active?'Exit full screen':'Full screen';screen.setAttribute('aria-pressed',String(active));screen.setAttribute('aria-label',label);screen.title=label;};
+ document.addEventListener('fullscreenchange',sync);
+ screen.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}});
+}
+</script></body></html>
