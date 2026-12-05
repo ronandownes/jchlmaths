@@ -149,8 +149,17 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .match-column{display:grid;grid-template-rows:auto 1.65rem auto;justify-items:center;align-items:center}
 .match-column svg{width:min(82%,2.6rem);height:auto}.match-connector{height:100%;border-left:1px dashed #176842;visibility:hidden}.show-pairs .match-connector{visibility:visible}
 .number-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.65em;border-block:1px solid var(--line);padding:.55em 0}
-.number-forms>span{display:grid;gap:.24em;align-content:start}.number-forms strong{font-size:.83em}.six-dots{font-size:.8em;line-height:1.2;color:#176842}.six-roman{font-size:1.3em}
+.number-forms>span{display:grid;gap:.24em;align-content:start}.number-forms strong{font-size:.83em}.six-dots{font-size:.8em;line-height:1.2;color:#176842}.six-numeral{font-size:1.3em}
 .place-ten{border-collapse:collapse;text-align:center;margin:.55em 0}.place-ten th,.place-ten td{border:1px solid #aaa;padding:.15em .85em}.place-ten td{font-size:1.35em}
+.successor-tally-row{display:flex;align-items:center;gap:.7em;margin:.75em 0;flex-wrap:wrap}
+.make-ten{padding:.55em .75em;margin:.7em 0;border-left:2px solid #176842;max-width:34rem}
+.place-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #aaa;width:min(100%,21rem);margin:.55em 0}
+.place-board>div{display:grid;grid-template-rows:auto minmax(3.2em,auto);justify-items:center;align-items:center;padding:.3em .35em;gap:.3em}
+.place-board>div+div{border-left:1px solid #aaa}
+.ten-bundle,.ones-dots{display:grid;grid-template-columns:repeat(5,.54em);gap:.18em;padding:.35em}
+.ten-bundle{border:1px solid #176842;border-radius:.28em}
+.ten-bundle i,.ones-dots i{width:.54em;height:.54em;background:#8b512c;border-radius:60% 48% 52% 43%}
+.empty-ones{font-size:.87em;color:#555}.place-reading{font-weight:bold;font-variant-numeric:tabular-nums}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="count-strawberry" viewBox="0 0 84 70">
@@ -203,10 +212,19 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <span id="potato-instruction" class="potato-instruction">Tap anywhere in the picture to add one.</span>
 </button>
 <button type="button" class="count-again" id="successor-reset">Start again</button>
-<p id="potato-next" hidden><a href="#writing-numbers">We’ve reached twelve. How do we write it? →</a></p>
+<div class="successor-tally-row"><span>Tally</span><span id="successor-tally" class="count-tally" role="img"></span></div>
+<div class="make-ten" id="make-ten" hidden>
+<p><strong>Nine has a digit. Ten needs a new place.</strong> Bundle ten ones to make one ten. What’s left loose?</p>
+<div class="place-board" aria-label="Bundle the potatoes into tens and ones">
+<div><strong>Tens</strong><span class="ten-bundle" role="img" aria-label="One bundle of ten"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></div>
+<div><strong>Ones</strong><span id="loose-ones"></span></div>
+</div>
+<p class="place-reading" id="place-reading" aria-live="polite"></p>
+<p id="potato-next"><a href="#writing-numbers">Why do we write it this way? →</a></p>
+</div>
 </div>
 <p class="math">1, 2, 3, 4, 5, …</p>
-<p>The three dots are an <strong>ellipsis</strong>. Here they mean the list continues. However far you’ve gone, you can always add 1 again.</p>
+<p>The three dots are an <strong>ellipsis</strong>. Here they mean the list continues. However far you’ve gone, you can always add 1 again. There is no last counting number. <strong>Infinity is not a counting number you eventually reach.</strong></p>
 <details class="history"><summary>Imagine a question young Gauss might ask</summary><p>Imagine the young Carl Friedrich Gauss at a kitchen table: “What comes after three? And after four? Can we always add another one?” Try his question yourself. Is there ever a last counting number?</p><p class="note">This scene is imagined, not a story we know happened.</p></details>
 </section>
 <section class="chapter-passage" id="unit-exercise" aria-labelledby="unit-exercise-title">
@@ -218,16 +236,15 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p>Nothing is left over. There are <strong>six</strong> in each group. The objects are different, but the <strong>number</strong> is the same.</p>
 <div class="number-forms">
 <span><strong>Dots</strong><span class="six-dots" role="img" aria-label="Six dots">● ● ●<br>● ● ●</span></span>
-<span><strong>Roman numerals</strong><span class="six-roman">VI</span></span>
 <span><strong>Tally marks</strong><span class="count-tally" role="img" aria-label="One group of five tally marks and one more"><span class="tally-group" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="tally-fifth"></i></span><span class="tally-group" aria-hidden="true"><i></i></span></span></span>
-<span><strong>Our digits</strong><span class="six-roman">6</span></span>
+<span><strong>Our digits</strong><span class="six-numeral">6</span></span>
 </div>
 </div>
 </section>
 <section class="chapter-passage" id="writing-numbers" aria-labelledby="writing-numbers-title">
 <h3 id="writing-numbers-title">How do we write the number?</h3>
 <p>A <strong>number</strong> tells us how many. A <strong>numeral</strong> is a way of writing a number. The symbols we use to write numbers in our usual system are called <strong>digits</strong>: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.</p>
-<p>From one to nine, one digit does the job. At ten, you could make <strong>two groups of five tally marks</strong> or write <strong>X</strong> in Roman numerals. In our system we write <strong>10</strong>. We use the digit 1 again, but its place has changed.</p>
+<p>From one to nine, one digit does the job. The tally can keep going, but there’s no single digit for ten. So we put ten ones together to make <strong>one ten</strong> and write <strong>10</strong>. We use the digit 1 again, but its place has changed. The 0, called <strong>zero</strong> or <strong>nought</strong>, shows there are no loose ones.</p>
 <table class="place-ten"><caption>Writing ten</caption><thead><tr><th scope="col">Tens</th><th scope="col">Ones</th></tr></thead><tbody><tr><td>1</td><td>0</td></tr></tbody></table>
 <p><strong>10 means one ten and zero ones left over.</strong> What do 11 and 12 mean?</p>
 </section>
@@ -391,7 +408,8 @@ window.addEventListener('hashchange',openAnchor);openAnchor();
 (() => {
  const add=document.getElementById('successor-add'), reset=document.getElementById('successor-reset');
  const pile=document.getElementById('successor-potatoes'), count=document.getElementById('successor-count');
- const instruction=document.getElementById('potato-instruction'),next=document.getElementById('potato-next');
+ const instruction=document.getElementById('potato-instruction'), tally=document.getElementById('successor-tally');
+ const makeTen=document.getElementById('make-ten'), loose=document.getElementById('loose-ones'), reading=document.getElementById('place-reading');
  const words=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
  const points=[[24,55,-16],[48,41,20],[69,57,-12],[35,72,8],[60,73,-25],[43,23,3],[74,28,30],[87,48,-10],[17,28,18],[18,75,-6],[55,55,14],[80,75,25]];
  const icon='<svg viewBox="0 0 44 31" focusable="false"><path d="M42 12c-1-8-10-12-19-11C15 2 4 4 2 12c-2 7 3 14 12 17 10 4 20 1 25-6 3-3 4-8 3-11Z" fill="#b88045" stroke="#694625" stroke-width="1.25"/><path d="M13 8h1m13 7h1m-9 5h1m13 2h1m-12-12h1m-13 6h1" stroke="#76502e" stroke-linecap="round" stroke-width="1.8"/></svg>';
@@ -399,8 +417,13 @@ window.addEventListener('hashchange',openAnchor);openAnchor();
  function show(previous){
   pile.innerHTML=points.slice(0,units).map(([x,y,r])=>'<span style="left:'+x+'%;top:'+y+'%;--turn:'+r+'deg">'+icon+'</span>').join('');
   count.textContent=words[units]+(units===1?' potato.':' potatoes.')+(previous?' '+previous+' + 1 = '+units+'.':'');
-  if(units===12){add.setAttribute('aria-disabled','true');instruction.textContent='Twelve potatoes. What would come next?';next.hidden=false;}
-  else{add.removeAttribute('aria-disabled');instruction.textContent='Tap anywhere in the picture to add one.';next.hidden=true;}
+  let groups='';
+  for(let left=units;left>0;left-=5){const n=Math.min(left,5);groups+='<span class="tally-group" aria-hidden="true">'+'<i></i>'.repeat(Math.min(n,4))+(n===5?'<i class="tally-fifth"></i>':'')+'</span>';}
+  tally.innerHTML=groups;tally.setAttribute('aria-label',units+' tally marks');
+  makeTen.hidden=units<10;
+  if(units>=10){const ones=units-10;loose.innerHTML=ones?'<span class="ones-dots" aria-hidden="true">'+'<i></i>'.repeat(ones)+'</span>':'<span class="empty-ones">None left</span>';reading.textContent=units+' = 1 ten and '+ones+(ones===1?' one.':' ones.');}
+  if(units===12){add.setAttribute('aria-disabled','true');instruction.textContent='This picture stops at twelve. Counting doesn’t.';}
+  else{add.removeAttribute('aria-disabled');instruction.textContent='Tap anywhere in the picture to add one.';}
  }
  add.addEventListener('click',()=>{if(units<12){const previous=units;units++;show(previous);}});
  reset.addEventListener('click',()=>{units=1;show();add.focus();});
