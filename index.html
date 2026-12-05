@@ -83,6 +83,8 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .tally-group i{height:1.15rem;width:.13rem;background:#222;border-radius:.08rem}
 .tally-group .tally-fifth{position:absolute;height:.13rem;width:calc(100% + .02rem);top:50%;left:-.02rem;transform:rotate(-30deg)}
 .large-count{font-size:clamp(2rem,7vw,3rem);line-height:1;font-weight:bold;font-variant-numeric:tabular-nums}
+
+.rain-figure{margin:.75rem 0 1.15rem;max-width:38rem}.rain-figure figcaption{font-weight:bold;margin-bottom:.3em}.rain-figure svg{width:100%;height:auto;display:block;font:16px system-ui,sans-serif}.rain-reveal{border:1px solid var(--line);padding:.5rem .75rem;margin:.75rem 0}.rain-reveal summary{font-weight:bold}.rain-reveal summary::-webkit-details-marker{display:revert}.rain-table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.6rem 0}.rain-table th,.rain-table td{text-align:right;border-bottom:1px solid var(--line);padding:.2em .55em}.rain-table th:first-child{text-align:left}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="count-strawberry" viewBox="0 0 84 70">
@@ -95,9 +97,9 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 </symbol>
 </defs></svg><main id="contents">
 <header><div class="top"><h1><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-labelledby="title"><title id="title">Well Connected</title><circle cx="9" cy="9" r="7" fill="#E63329"/><circle cx="35" cy="9" r="7" fill="#3FAE49"/><circle cx="9" cy="35" r="7" fill="#2D7DD2"/><circle cx="35" cy="35" r="7" fill="#1A1A1A"/><circle cx="22" cy="22" r="6" fill="#858585"/></svg><span>Junior Cycle Mathematics</span></h1>
-<details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Strands"><a href="#counting">1 · Counting</a><a href="#algebra-first">Algebra</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
+<details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Strands"><a href="#counting">1 · Counting</a><a href="#algebra-first">Algebra</a><a href="#descriptive-statistics">Descriptive Statistics</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
 </header>
-<nav class="chapter-contents" aria-label="Table of contents"><h2>Contents</h2><ol><li><a href="#counting">Counting</a></li><li><a href="#algebra-first">Algebra</a></li></ol></nav>
+<nav class="chapter-contents" aria-label="Table of contents"><h2>Contents</h2><ol><li><a href="#counting">Counting</a></li><li><a href="#algebra-first">Algebra</a></li><li><a href="#descriptive-statistics">Descriptive Statistics</a></li></ol></nav>
 <section class="opening" id="counting" aria-labelledby="counting-title">
 <p class="code">Chapter 1</p>
 <h2 id="counting-title">Counting</h2>
@@ -130,6 +132,50 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p>Algebra has no single starting date. Nearly four thousand years ago, Babylonian scribes were solving problems we’d now write as equations. In the ninth century, al-Khwārizmī wrote a book on solving equations. The word <em>algebra</em> comes from <em>al-jabr</em> in its title. The familiar <strong>=</strong> sign appeared much later, in Robert Recorde’s <em>The Whetstone of Witte</em> in 1557.</p>
 <p class="note"><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/History_overview/">Early equation-solving</a> · <a href="https://iiif.biblissima.fr/collections/manifest/c82517fd7af8de33e8c2ea47e3c1535808e6227c">Al-Khwārizmī manuscript</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Recorde/">Recorde and the equals sign</a></p></details>
 <p class="note"><a href="https://curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">AF.2(c), Junior Cycle specification</a>: “use the concept of equality to generate and interpret equations”.</p>
+</section>
+<section class="opening" id="descriptive-statistics" aria-labelledby="descriptive-statistics-title">
+<h2 id="descriptive-statistics-title">Descriptive Statistics</h2>
+<h3>Rainfall: from Shannon to Ireland</h3>
+<p>Descriptive statistics helps us describe what the data shows. Start with one weather station: Shannon Airport.</p>
+<figure class="rain-figure"><figcaption>Shannon Airport · May–October 2025</figcaption><svg viewBox="0 0 480 252" role="img" aria-labelledby="rain-shannon-title rain-shannon-desc"><title id="rain-shannon-title">Shannon Airport: monthly rainfall in millimetres</title><desc id="rain-shannon-desc">May: 55.8 millimetres; Jun: 70.8 millimetres; Jul: 99.3 millimetres; Aug: 63.5 millimetres; Sep: 125.4 millimetres; Oct: 109.7 millimetres.</desc>
+<text x="54" y="16" fill="currentColor">Rainfall (mm)</text>
+<line x1="54" y1="218" x2="466" y2="218" stroke="currentColor" opacity="0.65"/><text x="46" y="222" text-anchor="end" fill="currentColor">0</text>
+<line x1="54" y1="168" x2="466" y2="168" stroke="currentColor" opacity="0.17"/><text x="46" y="172" text-anchor="end" fill="currentColor">50</text>
+<line x1="54" y1="118" x2="466" y2="118" stroke="currentColor" opacity="0.17"/><text x="46" y="122" text-anchor="end" fill="currentColor">100</text>
+<line x1="54" y1="68" x2="466" y2="68" stroke="currentColor" opacity="0.17"/><text x="46" y="72" text-anchor="end" fill="currentColor">150</text>
+<line x1="54" y1="38" x2="466" y2="38" stroke="currentColor" opacity="0.17"/><text x="46" y="42" text-anchor="end" fill="currentColor">180</text>
+<rect x="71" y="162.2" width="38" height="55.8" fill="#2D7DD2"/><text x="90" y="156.2" text-anchor="middle" fill="currentColor">55.8</text><text x="90" y="239" text-anchor="middle" fill="currentColor">May</text>
+<rect x="138" y="147.2" width="38" height="70.8" fill="#2D7DD2"/><text x="157" y="141.2" text-anchor="middle" fill="currentColor">70.8</text><text x="157" y="239" text-anchor="middle" fill="currentColor">Jun</text>
+<rect x="205" y="118.7" width="38" height="99.3" fill="#2D7DD2"/><text x="224" y="112.7" text-anchor="middle" fill="currentColor">99.3</text><text x="224" y="239" text-anchor="middle" fill="currentColor">Jul</text>
+<rect x="272" y="154.5" width="38" height="63.5" fill="#2D7DD2"/><text x="291" y="148.5" text-anchor="middle" fill="currentColor">63.5</text><text x="291" y="239" text-anchor="middle" fill="currentColor">Aug</text>
+<rect x="339" y="92.6" width="38" height="125.4" fill="#2D7DD2"/><text x="358" y="86.6" text-anchor="middle" fill="currentColor">125.4</text><text x="358" y="239" text-anchor="middle" fill="currentColor">Sep</text>
+<rect x="406" y="108.3" width="38" height="109.7" fill="#2D7DD2"/><text x="425" y="102.3" text-anchor="middle" fill="currentColor">109.7</text><text x="425" y="239" text-anchor="middle" fill="currentColor">Oct</text>
+</svg></figure>
+<ol>
+<li>Which month was wettest at Shannon Airport? How much rain fell there that month?</li>
+<li>If you had to guess the wettest month across Ireland, which month would you pick? Give one reason.</li>
+<li>Can you tell for certain from the Shannon chart alone? Explain.</li>
+</ol>
+<details class="rain-reveal"><summary>Reveal the rainfall chart for Ireland</summary>
+<figure class="rain-figure"><figcaption>Ireland · average across the rainfall grid · May–October 2025</figcaption><svg viewBox="0 0 480 252" role="img" aria-labelledby="rain-ireland-title rain-ireland-desc"><title id="rain-ireland-title">Ireland · average across the rainfall grid: monthly rainfall in millimetres</title><desc id="rain-ireland-desc">May: 56.7 millimetres; Jun: 98.2 millimetres; Jul: 97.4 millimetres; Aug: 82.7 millimetres; Sep: 144.5 millimetres; Oct: 159.8 millimetres.</desc>
+<text x="54" y="16" fill="currentColor">Rainfall (mm)</text>
+<line x1="54" y1="218" x2="466" y2="218" stroke="currentColor" opacity="0.65"/><text x="46" y="222" text-anchor="end" fill="currentColor">0</text>
+<line x1="54" y1="168" x2="466" y2="168" stroke="currentColor" opacity="0.17"/><text x="46" y="172" text-anchor="end" fill="currentColor">50</text>
+<line x1="54" y1="118" x2="466" y2="118" stroke="currentColor" opacity="0.17"/><text x="46" y="122" text-anchor="end" fill="currentColor">100</text>
+<line x1="54" y1="68" x2="466" y2="68" stroke="currentColor" opacity="0.17"/><text x="46" y="72" text-anchor="end" fill="currentColor">150</text>
+<line x1="54" y1="38" x2="466" y2="38" stroke="currentColor" opacity="0.17"/><text x="46" y="42" text-anchor="end" fill="currentColor">180</text>
+<rect x="71" y="161.3" width="38" height="56.7" fill="#3B8833"/><text x="90" y="155.3" text-anchor="middle" fill="currentColor">56.7</text><text x="90" y="239" text-anchor="middle" fill="currentColor">May</text>
+<rect x="138" y="119.8" width="38" height="98.2" fill="#3B8833"/><text x="157" y="113.8" text-anchor="middle" fill="currentColor">98.2</text><text x="157" y="239" text-anchor="middle" fill="currentColor">Jun</text>
+<rect x="205" y="120.6" width="38" height="97.4" fill="#3B8833"/><text x="224" y="114.6" text-anchor="middle" fill="currentColor">97.4</text><text x="224" y="239" text-anchor="middle" fill="currentColor">Jul</text>
+<rect x="272" y="135.3" width="38" height="82.7" fill="#3B8833"/><text x="291" y="129.3" text-anchor="middle" fill="currentColor">82.7</text><text x="291" y="239" text-anchor="middle" fill="currentColor">Aug</text>
+<rect x="339" y="73.5" width="38" height="144.5" fill="#3B8833"/><text x="358" y="67.5" text-anchor="middle" fill="currentColor">144.5</text><text x="358" y="239" text-anchor="middle" fill="currentColor">Sep</text>
+<rect x="406" y="58.2" width="38" height="159.8" fill="#3B8833"/><text x="425" y="52.2" text-anchor="middle" fill="currentColor">159.8</text><text x="425" y="239" text-anchor="middle" fill="currentColor">Oct</text>
+</svg></figure>
+<p>The charts cover the same six months and use the same scale. Which month was wettest across Ireland? Does it match your guess?</p>
+<details class="check"><summary>Check your reasoning</summary><p>Shannon was wettest in <strong>September (125.4 mm)</strong>. That was a reasonable guess based on the one station you had, but it wasn’t enough to know the national result. Across the Ireland grid, <strong>October (159.8 mm)</strong> was wettest. Not knowing yet was a valid answer.</p><p><strong>Try it:</strong> At Shannon, September was wetter than October. Across Ireland the order was reversed. Find both differences in millimetres.</p></details>
+<details class="check"><summary>Read both charts as a table</summary><table class="rain-table"><caption>Monthly rainfall in millimetres, 2025</caption><thead><tr><th scope="col">Month</th><th scope="col">Shannon</th><th scope="col">Ireland</th></tr></thead><tbody><tr><th scope="row">May</th><td>55.8</td><td>56.7</td></tr><tr><th scope="row">Jun</th><td>70.8</td><td>98.2</td></tr><tr><th scope="row">Jul</th><td>99.3</td><td>97.4</td></tr><tr><th scope="row">Aug</th><td>63.5</td><td>82.7</td></tr><tr><th scope="row">Sep</th><td>125.4</td><td>144.5</td></tr><tr><th scope="row">Oct</th><td>109.7</td><td>159.8</td></tr></tbody></table></details>
+</details>
+<p class="note">Data © Met Éireann, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://data.gov.ie/dataset/shannon-airport-monthly-data">Shannon Airport monthly data</a> and <a href="https://clidata.met.ie/cli/grids/">national monthly rainfall grids</a>. Ireland values are the mean of the monthly totals across 70,091 one-kilometre grid cells, rounded to one decimal place. This pilot lesson is a fixed May–October 2025 snapshot.</p>
 </section>
 <details class="reference" id="outcome-reference"><summary>Learning outcomes reference</summary>
 <p class="note">Select an outcome to read a short teaching summary. The codes follow the specification; the wording here is a working draft.</p>
