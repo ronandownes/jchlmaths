@@ -56,6 +56,12 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .count-index{font-variant-numeric:tabular-nums;line-height:1.15}
 .count-again{border:1px solid currentColor;border-radius:.2em;padding:.1em .45em}
 .unit-total{min-height:1.6em}
+
+.count-choices{grid-template-columns:repeat(4,minmax(0,1fr));max-width:35rem}
+@media(max-width:440px){.count-choices{grid-template-columns:repeat(2,minmax(0,1fr));max-width:15rem}}
+.unit-box .count-array{--columns:4;grid-template-rows:repeat(2,minmax(3.2em,auto));gap:.3em .45em}
+.unit-box .count-array li{min-width:0;transform:translate(var(--shift-x,0%),var(--shift-y,0%))}
+.count-object{min-height:44px}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="egg-shell" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#dec1a7"/></linearGradient>
@@ -86,6 +92,17 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
  <path d="M39 21c1.9 1.8 4.4 1.8 6.2 0" fill="none" stroke="#895745" stroke-width="1.2" stroke-linecap="round"/>
  <path d="M33 61h7m4 0h7" stroke="#1e1e1e" stroke-width="3.2" stroke-linecap="round"/>
 </symbol>
+<symbol id="count-chicken" viewBox="0 0 84 70">
+ <ellipse cx="42" cy="61" rx="26" ry="3" fill="#222" opacity=".14"/>
+ <path d="M37 50l-1 10m12-11 1 11m-20 1h12m3 0h12" fill="none" stroke="#996326" stroke-width="2.1" stroke-linecap="round"/>
+ <path d="M21 40c-5-7-8-16-5-22 5 1 11 8 15 13-1-8 0-13 3-16 5 3 6 8 7 12l8-5c0-6 4-11 11-11 8 0 13 6 12 13-1 9-5 16-10 23-5 8-20 11-31 6-5-3-8-7-10-13Z" fill="url(#egg-shell)" stroke="#4d362d" stroke-width="1.7" stroke-linejoin="round"/>
+ <path d="M54 12c-3-2-2-7 1-7 2 0 3 2 3 3 0-4 5-5 6-1 3-2 6 1 4 5" fill="#b53a30" stroke="#6b2823" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="m71 20 9 4-10 5Z" fill="#d59743" stroke="#754c22" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M67 28c6-1 5 8 2 8-3 0-4-4-2-8Z" fill="#b53a30"/>
+ <circle cx="64" cy="20" r="1.65" fill="#382520"/>
+ <path d="M31 38c6-8 17-8 22-4 1 8-7 14-14 14-5 0-10-5-8-10Z" fill="#f3d9bd" stroke="#937158" stroke-width="1.3"/>
+ <path d="M34 41c3 2 7 2 12-1" fill="none" stroke="#bc967b" stroke-width="1.3" stroke-linecap="round"/>
+</symbol>
 </defs></svg><main id="contents">
 <header><div class="top"><h1><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-labelledby="title"><title id="title">Well Connected</title><circle cx="9" cy="9" r="7" fill="#E63329"/><circle cx="35" cy="9" r="7" fill="#3FAE49"/><circle cx="9" cy="35" r="7" fill="#2D7DD2"/><circle cx="35" cy="35" r="7" fill="#1A1A1A"/><circle cx="22" cy="22" r="6" fill="#858585"/></svg><span>Junior Cycle Mathematics</span></h1>
 <details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Strands"><a href="#counting">1 · Counting</a><a href="#algebra-first">Algebra</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
@@ -96,7 +113,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <h2 id="counting-title">Counting</h2>
 <p>I bet you’re able to count. Which of these objects would you like to count?</p>
 <p class="note">Pick a unit. Click one kind of object.</p>
-<div class="count-choices" role="group" aria-label="Choose what to count"><button type="button" data-count-choice="egg" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg><span>Eggs</span></button><button type="button" data-count-choice="car" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg><span>Cars</span></button><button type="button" data-count-choice="person" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg><span>People</span></button></div>
+<div class="count-choices" role="group" aria-label="Choose what to count"><button type="button" data-count-choice="egg" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-egg"/></svg><span>Eggs</span></button><button type="button" data-count-choice="car" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-car"/></svg><span>Cars</span></button><button type="button" data-count-choice="person" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-person"/></svg><span>People</span></button><button type="button" data-count-choice="chicken" aria-controls="unit-exercise" aria-pressed="false"><svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-chicken"/></svg><span>Chickens</span></button></div>
 <section class="choice-exercise" id="unit-exercise" hidden aria-labelledby="unit-exercise-title">
 <h3 id="unit-exercise-title" tabindex="-1">Count them</h3>
 <p id="unit-label"></p>
@@ -169,13 +186,16 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <footer><a href="https://curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">Official Junior Cycle Mathematics learning outcomes</a></footer></details>
 </main><button type="button" id="screen" aria-pressed="false" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="exit" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button>
 <script>
-const units=Object.freeze({egg:['egg','eggs'],car:['car','cars'],person:['person','people']});
+const units=Object.freeze({egg:['egg','eggs'],car:['car','cars'],person:['person','people'],chicken:['chicken','chickens']});
 function makeCountRound(key,random=Math.random){
  if(!Object.hasOwn(units,key))return null;
  const [single,plural]=units[key];
- const size=4+Math.floor(random()*6);
+ const size=4+Math.floor(random()*4);
+ const cells=[0,1,2,3,4,5,6,7];
+ for(let i=cells.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]];}
+ const layout=cells.slice(0,size).sort((a,b)=>a-b).map(cell=>({cell,x:Math.round((random()-.5)*12),y:Math.round((random()-.5)*16)}));
  const seen=new Set();
- return {single,plural,size,tap(index){
+ return {single,plural,size,layout,tap(index){
   if(!Number.isInteger(index)||index<0||index>=size||seen.has(index))return null;
   seen.add(index);return {count:seen.size,done:seen.size===size};
  }};
@@ -190,11 +210,15 @@ function playCount(key){
  currentUnit=key;
  countChoices.forEach(choice=>choice.setAttribute('aria-pressed',String(choice.dataset.countChoice===key)));
  countSection.hidden=false;again.hidden=true;total.textContent='';
+ document.getElementById('unit-exercise-title').textContent='Count the '+round.plural+' by tapping.';
  document.getElementById('unit-label').textContent='Your unit: one '+round.single+'.';
  countBox.setAttribute('aria-label',round.plural+' to count');
  countBox.replaceChildren();
  for(let i=0;i<round.size;i++){
   const item=document.createElement('li'), obj=document.createElement('button');
+  const spot=round.layout[i];
+  item.style.gridColumn=String(spot.cell%4+1);item.style.gridRow=String(Math.floor(spot.cell/4)+1);
+  item.style.setProperty('--shift-x',spot.x+'%');item.style.setProperty('--shift-y',spot.y+'%');
   obj.type='button';obj.className='count-object';
   obj.setAttribute('aria-label',round.single+' at position '+(i+1)+', not yet counted');
   obj.setAttribute('aria-pressed','false');
@@ -205,7 +229,7 @@ function playCount(key){
    obj.setAttribute('aria-pressed','true');
    obj.setAttribute('aria-label',round.single+' at position '+(i+1)+', counted as '+state.count);
    obj.querySelector('.count-index').textContent=String(state.count);
-   total.textContent=state.done?'You counted '+state.count+' '+round.plural+'. The last number tells you how many there are.':String(state.count);
+   total.textContent=state.done?'Well done, you can count! You counted '+state.count+' '+round.plural+'.':String(state.count);
    if(state.done)again.hidden=false;
   });
   item.append(obj);countBox.append(item);
