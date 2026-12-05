@@ -135,6 +135,22 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .successor-actions button{min-height:44px}.successor-actions button:disabled{opacity:.55;cursor:default}
 .successor-apples{display:flex;gap:.28em;flex-wrap:wrap;margin:.55em 0}.successor-apples svg{width:1.62em;height:1.72em}
 @media print{.book-toolbar,.successor-actions{display:none!important}.book-cover{padding:1em 0}}
+/* From a unit to place value */
+.cover-links{display:flex;justify-content:center;gap:1.55em;flex-wrap:wrap;margin:2.1em 0 0}
+.cover-links a{font-size:.9em}.book-preface{max-width:40rem;margin-inline:auto}
+.contents-preface{margin:.25em 0 .7em;font-size:.92em}
+.potato-field{display:block;width:min(100%,29rem);font:inherit;text-align:center;color:inherit;background:#fff;border:1px solid #aaa;padding:.25em .6em .55em;cursor:pointer;margin:.35em 0 .7em}
+.potato-field:hover,.potato-field:focus-visible{border-color:#176842}.potato-field[aria-disabled=true]{cursor:default}
+.potato-pile{display:block;position:relative;height:clamp(7.5rem,32vw,11rem)}
+.potato-pile span{display:block;width:clamp(1.7rem,14%,3.6rem);position:absolute;transform:translate(-50%,-50%) rotate(var(--turn))}
+.potato-pile svg{display:block;width:100%;height:auto}.potato-instruction{font-size:.85em}
+.chapter-passage{border-top:1px solid var(--line);margin:1.25em 0 0;padding-top:.45em;max-width:42rem;scroll-margin-top:.7rem}
+.match-grid{max-width:29rem;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.3em;margin:.75em 0}
+.match-column{display:grid;grid-template-rows:auto 1.65rem auto;justify-items:center;align-items:center}
+.match-column svg{width:min(82%,2.6rem);height:auto}.match-connector{height:100%;border-left:1px dashed #176842;visibility:hidden}.show-pairs .match-connector{visibility:visible}
+.number-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.65em;border-block:1px solid var(--line);padding:.55em 0}
+.number-forms>span{display:grid;gap:.24em;align-content:start}.number-forms strong{font-size:.83em}.six-dots{font-size:.8em;line-height:1.2;color:#176842}.six-roman{font-size:1.3em}
+.place-ten{border-collapse:collapse;text-align:center;margin:.55em 0}.place-ten th,.place-ten td{border:1px solid #aaa;padding:.15em .85em}.place-ten td{font-size:1.35em}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="count-strawberry" viewBox="0 0 84 70">
@@ -151,11 +167,21 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <h1>First Steps in Maths</h1>
 <p class="book-subtitle">A Junior Cycle Maths course</p>
 <p class="book-author"><span>By</span> Ronan J. Downes</p>
+<p class="cover-links"><a href="#preface">Open the book →</a><a href="#contents">Contents</a></p>
 </div>
-<div class="book-toolbar" id="book-toolbar"><a href="#contents">← Contents</a><details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Book navigation"><a href="#contents">Home · Contents</a><a href="#counting">1 · Units and successors</a><a href="#algebra-first">Algebra</a><a href="#descriptive-statistics">Descriptive Statistics</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
+<div class="book-toolbar" id="book-toolbar"><a href="#contents">← Contents</a><details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Book navigation"><a href="#cover">Title page</a><a href="#preface">Preface</a><a href="#contents">Contents</a><a href="#counting">1 · Units and successors</a><a href="#algebra-first">Algebra</a><a href="#descriptive-statistics">Descriptive Statistics</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
 </header>
+<section class="opening book-preface" id="preface" aria-labelledby="preface-title">
+<h2 id="preface-title">Preface</h2>
+<p>This book is for everyone, especially students learning maths in Ireland. If you didn’t enjoy maths at school, you might find something here that makes you want to have another go.</p>
+<p>You’ll count, move things around, make predictions and check them. You’ll use interactive activities and real data to investigate questions of your own.</p>
+<p>Making maths easy to get into doesn’t mean taking out the reasoning. We’ll use plain language, give ideas their proper names and explain why methods work. If you’re aiming for Higher Level later on, that understanding is what you’ll build on.</p>
+<p><strong>Let’s take our first steps. Let’s get to work.</strong></p>
+<p><a href="#contents">Go to the contents →</a></p>
+</section>
 <nav class="chapter-contents" id="book-home" aria-label="Table of contents">
 <h2>Contents</h2>
+<p class="contents-preface"><a href="#preface">Preface</a></p>
 <ol>
 <li><a href="#counting"><span class="chapter-number">1</span><strong>Units and successors</strong><small>Start with one. See what adding one does.</small></a></li>
 <li><a href="#algebra-first"><span class="chapter-number">2</span><strong>Algebra</strong><small>Start with equality and unknowns.</small></a></li>
@@ -167,37 +193,49 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p class="code">Chapter 1</p>
 <h2 id="counting-title">Units and successors</h2>
 <section id="successor" aria-labelledby="successor-title">
-<h3 id="successor-title">What’s your one?</h3>
-<p>Pick up one thing. One pencil. One book. One apple. If we’re counting apples, <strong>one apple is our unit</strong>.</p>
-<p>Start with one apple. Put <strong>one more</strong> beside it. Now put one more beside those. You don’t double what’s there. You add exactly one each time.</p>
+<h3 id="successor-title">One potato</h3>
+<p>Here’s one potato. <strong>One potato is our unit.</strong> Put one more beside it. Now put one more beside those.</p>
 <aside class="definition-unit" aria-label="Definition to learn"><strong>Definition · Learn this</strong><p>The successor of a counting number is the number you get by adding 1.</p></aside>
 <div class="successor-demo">
-<p id="successor-count" aria-live="polite">Start with 1 apple.</p>
-<div id="successor-apples" class="successor-apples" aria-hidden="true"></div>
-<div class="successor-actions"><button type="button" class="count-again" id="successor-add">Add 1</button> <button type="button" class="count-again" id="successor-reset">Start again</button></div>
+<p id="successor-count" aria-live="polite">One potato.</p>
+<button type="button" class="potato-field" id="successor-add" aria-label="Add one potato">
+<span id="successor-potatoes" class="potato-pile" aria-hidden="true"></span>
+<span id="potato-instruction" class="potato-instruction">Tap anywhere in the picture to add one.</span>
+</button>
+<button type="button" class="count-again" id="successor-reset">Start again</button>
+<p id="potato-next" hidden><a href="#writing-numbers">We’ve reached twelve. How do we write it? →</a></p>
 </div>
 <p class="math">1, 2, 3, 4, 5, …</p>
 <p>The three dots are an <strong>ellipsis</strong>. Here they mean the list continues. However far you’ve gone, you can always add 1 again.</p>
+<details class="history"><summary>Imagine a question young Gauss might ask</summary><p>Imagine the young Carl Friedrich Gauss at a kitchen table: “What comes after three? And after four? Can we always add another one?” Try his question yourself. Is there ever a last counting number?</p><p class="note">This scene is imagined, not a story we know happened.</p></details>
 </section>
-<h3>Now count a group</h3>
-<section class="choice-exercise" id="unit-exercise" aria-labelledby="unit-exercise-title">
-<h3 id="unit-exercise-title" tabindex="-1">Help me count the strawberries.</h3>
-<p>Click to count. One strawberry is one unit.</p>
-<div class="unit-box"><ul class="count-array" id="unit-array" role="list" aria-label="Strawberries to count"></ul></div>
-<div class="count-readout">
- <div class="tally-label">Tally</div>
- <div id="count-tally" class="count-tally" aria-hidden="true"></div>
- <div class="large-count" id="large-count" aria-hidden="true">0</div>
+<section class="chapter-passage" id="unit-exercise" aria-labelledby="unit-exercise-title">
+<h3 id="unit-exercise-title">What do apples and oranges have in common?</h3>
+<p>Match one apple to one orange. Is anything left over?</p>
+<div class="match-grid" id="match-grid" aria-hidden="true"><div class="match-column"><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M17 10c-3-4-10-4-13 1C-2 19 6 33 12 33c3 0 3-1 5-1 3 0 4 1 6 1 6 0 13-14 8-22-3-5-10-5-14-1Z" fill="#b00000"/><path d="M17 11c0-5 2-8 5-9" fill="none" stroke="#38231d" stroke-width="2"/><path d="M19 7c0-4 3-6 7-6-1 4-4 6-7 6Z" fill="#176842"/></svg><span class="match-connector"></span><svg viewBox="0 0 34 36" aria-hidden="true"><circle cx="17" cy="20" r="13" fill="#d77c20"/><path d="M16 8c0-4 2-6 5-7" fill="none" stroke="#38231d" stroke-width="2"/><path d="M17 7c0-4 4-5 8-5-2 4-5 5-8 5Z" fill="#176842"/><path d="M9 17h1m1 6h1m3-10h1" stroke="#804309" stroke-linecap="round"/></svg></div><div class="match-column"><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M17 10c-3-4-10-4-13 1C-2 19 6 33 12 33c3 0 3-1 5-1 3 0 4 1 6 1 6 0 13-14 8-22-3-5-10-5-14-1Z" fill="#b00000"/><path d="M17 11c0-5 2-8 5-9" fill="none" stroke="#38231d" stroke-width="2"/><path d="M19 7c0-4 3-6 7-6-1 4-4 6-7 6Z" fill="#176842"/></svg><span class="match-connector"></span><svg viewBox="0 0 34 36" aria-hidden="true"><circle cx="17" cy="20" r="13" fill="#d77c20"/><path d="M16 8c0-4 2-6 5-7" fill="none" stroke="#38231d" stroke-width="2"/><path d="M17 7c0-4 4-5 8-5-2 4-5 5-8 5Z" fill="#176842"/><path d="M9 17h1m1 6h1m3-10h1" stroke="#804309" stroke-linecap="round"/></svg></div><div class="match-column"><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M17 10c-3-4-10-4-13 1C-2 19 6 33 12 33c3 0 3-1 5-1 3 0 4 1 6 1 6 0 13-14 8-22-3-5-10-5-14-1Z" fill="#b00000"/><path d="M17 11c0-5 2-8 5-9" fill="none" stroke="#38231d" stroke-width="2"/><path d="M19 7c0-4 3-6 7-6-1 4-4 6-7 6Z" fill="#176842"/></svg><span class="match-connector"></span><svg viewBox="0 0 34 36" aria-hidden="true"><circle cx="17" cy="20" r="13" fill="#d77c20"/><path d="M16 8c0-4 2-6 5-7" fill="none" stroke="#38231d" stroke-width="2"/><path d="M17 7c0-4 4-5 8-5-2 4-5 5-8 5Z" fill="#176842"/><path d="M9 17h1m1 6h1m3-10h1" stroke="#804309" stroke-linecap="round"/></svg></div><div class="match-column"><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M17 10c-3-4-10-4-13 1C-2 19 6 33 12 33c3 0 3-1 5-1 3 0 4 1 6 1 6 0 13-14 8-22-3-5-10-5-14-1Z" fill="#b00000"/><path d="M17 11c0-5 2-8 5-9" fill="none" stroke="#38231d" stroke-width="2"/><path d="M19 7c0-4 3-6 7-6-1 4-4 6-7 6Z" fill="#176842"/></svg><span class="match-connector"></span><svg viewBox="0 0 34 36" aria-hidden="true"><circle cx="17" cy="20" r="13" fill="#d77c20"/><path d="M16 8c0-4 2-6 5-7" fill="none" stroke="#38231d" stroke-width="2"/><path d="M17 7c0-4 4-5 8-5-2 4-5 5-8 5Z" fill="#176842"/><path d="M9 17h1m1 6h1m3-10h1" stroke="#804309" stroke-linecap="round"/></svg></div><div class="match-column"><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M17 10c-3-4-10-4-13 1C-2 19 6 33 12 33c3 0 3-1 5-1 3 0 4 1 6 1 6 0 13-14 8-22-3-5-10-5-14-1Z" fill="#b00000"/><path d="M17 11c0-5 2-8 5-9" fill="none" stroke="#38231d" stroke-width="2"/><path d="M19 7c0-4 3-6 7-6-1 4-4 6-7 6Z" fill="#176842"/></svg><span class="match-connector"></span><svg viewBox="0 0 34 36" aria-hidden="true"><circle cx="17" cy="20" r="13" fill="#d77c20"/><path d="M16 8c0-4 2-6 5-7" fill="none" stroke="#38231d" stroke-width="2"/><path d="M17 7c0-4 4-5 8-5-2 4-5 5-8 5Z" fill="#176842"/><path d="M9 17h1m1 6h1m3-10h1" stroke="#804309" stroke-linecap="round"/></svg></div><div class="match-column"><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M17 10c-3-4-10-4-13 1C-2 19 6 33 12 33c3 0 3-1 5-1 3 0 4 1 6 1 6 0 13-14 8-22-3-5-10-5-14-1Z" fill="#b00000"/><path d="M17 11c0-5 2-8 5-9" fill="none" stroke="#38231d" stroke-width="2"/><path d="M19 7c0-4 3-6 7-6-1 4-4 6-7 6Z" fill="#176842"/></svg><span class="match-connector"></span><svg viewBox="0 0 34 36" aria-hidden="true"><circle cx="17" cy="20" r="13" fill="#d77c20"/><path d="M16 8c0-4 2-6 5-7" fill="none" stroke="#38231d" stroke-width="2"/><path d="M17 7c0-4 4-5 8-5-2 4-5 5-8 5Z" fill="#176842"/><path d="M9 17h1m1 6h1m3-10h1" stroke="#804309" stroke-linecap="round"/></svg></div></div>
+<p><button type="button" class="count-again" id="reveal-pairs" aria-expanded="false" aria-controls="matching-result">Show the pairs</button></p>
+<div id="matching-result" hidden>
+<p>Nothing is left over. There are <strong>six</strong> in each group. The objects are different, but the <strong>number</strong> is the same.</p>
+<div class="number-forms">
+<span><strong>Dots</strong><span class="six-dots" role="img" aria-label="Six dots">● ● ●<br>● ● ●</span></span>
+<span><strong>Roman numerals</strong><span class="six-roman">VI</span></span>
+<span><strong>Tally marks</strong><span class="count-tally" role="img" aria-label="One group of five tally marks and one more"><span class="tally-group" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="tally-fifth"></i></span><span class="tally-group" aria-hidden="true"><i></i></span></span></span>
+<span><strong>Our digits</strong><span class="six-roman">6</span></span>
 </div>
-<p class="unit-total" id="unit-total" aria-live="polite"></p>
-<p class="note" id="counting-note" hidden>Each tally mark stands for one strawberry. A <strong>numeral</strong> is a written way to show a number, like <strong>7</strong>. The last number you say tells you how many there are.</p>
-<button type="button" class="count-again" id="count-again" hidden>Count another group</button>
-<noscript><p>Turn on JavaScript to try the counting activity.</p></noscript>
+</div>
+</section>
+<section class="chapter-passage" id="writing-numbers" aria-labelledby="writing-numbers-title">
+<h3 id="writing-numbers-title">How do we write the number?</h3>
+<p>A <strong>number</strong> tells us how many. A <strong>numeral</strong> is a way of writing a number. The symbols we use to write numbers in our usual system are called <strong>digits</strong>: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.</p>
+<p>From one to nine, one digit does the job. At ten, you could make <strong>two groups of five tally marks</strong> or write <strong>X</strong> in Roman numerals. In our system we write <strong>10</strong>. We use the digit 1 again, but its place has changed.</p>
+<table class="place-ten"><caption>Writing ten</caption><thead><tr><th scope="col">Tens</th><th scope="col">Ones</th></tr></thead><tbody><tr><td>1</td><td>0</td></tr></tbody></table>
+<p><strong>10 means one ten and zero ones left over.</strong> What do 11 and 12 mean?</p>
 </section>
 </section>
 <section class="opening" id="algebra-first" aria-labelledby="algebra-first-title">
 <p class="code">AF.2(c) · U.3</p>
-<h2 id="algebra-first-title">Algebra: start with an equation</h2>
+<h2 id="algebra-first-title">Algebra: start with a simple equation</h2>
+<aside class="definition-unit" aria-label="Definition to learn"><strong>Definition · Learn this</strong><p>An equation is a statement that two expressions have the same value.</p></aside>
 <p class="starting-equation working" aria-label="Seven plus two equals nine">7 + 2 = 9</p>
 <p>Read it both ways: <strong>seven plus two has the same value as nine</strong>. That’s what the equals sign says. It doesn’t mean “the answer comes next”. Both sides have the same value.</p>
 <h3>Generate an equation</h3>
@@ -331,56 +369,16 @@ function makeCountRound(random=Math.random){
  }};
 }
 function tallyGroups(n){return [Math.min(5,n),Math.max(0,n-5)].filter(Boolean);}
-const countBox=document.getElementById('unit-array'), tally=document.getElementById('count-tally');
-const countingNote=document.getElementById('counting-note');
-const total=document.getElementById('unit-total'), again=document.getElementById('count-again'), big=document.getElementById('large-count');
-function showTally(n){
- tally.replaceChildren();
- for(const value of tallyGroups(n)){
-  const group=document.createElement('span');group.className='tally-group';
-  for(let i=0;i<Math.min(value,4);i++){const stroke=document.createElement('i');group.append(stroke);}
-  if(value===5){const cross=document.createElement('i');cross.className='tally-fifth';group.append(cross);}
-  tally.append(group);
- }
- big.textContent=String(n);
-}
-function playCount(moveFocus){
- const round=makeCountRound();
- again.hidden=true;countingNote.hidden=true;total.textContent='';
- showTally(0);
- countBox.replaceChildren();
- for(let i=0;i<round.size;i++){
-  const item=document.createElement('li'), obj=document.createElement('button');
-  const spot=round.layout[i];item.style.left=spot.x+'%';item.style.top=spot.y+'%';
-  obj.type='button';obj.className='count-object';
-  obj.setAttribute('aria-label','Strawberry at position '+(i+1)+', not yet counted');
-  obj.setAttribute('aria-pressed','false');
-  obj.innerHTML='<svg viewBox="0 0 84 70" aria-hidden="true"><use href="#count-strawberry"/></svg><span class="count-index" aria-hidden="true"></span>';
-  obj.addEventListener('click',()=>{
-   const state=round.tap(i);
-   if(!state)return;
-   obj.setAttribute('aria-pressed','true');
-   obj.setAttribute('aria-label','Strawberry at position '+(i+1)+', counted as '+state.count);
-   obj.querySelector('.count-index').textContent=String(state.count);
-   showTally(state.count);
-   total.textContent=state.done?'Well done, you can count! You counted '+state.count+' strawberries.':state.count+' counted.';
-   if(state.done){again.hidden=false;countingNote.hidden=false;}
-  });
-  item.append(obj);countBox.append(item);
- }
- if(moveFocus)document.getElementById('unit-exercise-title').focus();
-}
-again.addEventListener('click',()=>playCount(true));
-playCount(false);
 const menu=document.getElementById('menu');
 menu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
-const bookViews=['counting','algebra-first','descriptive-statistics','outcome-reference'].map(id=>document.getElementById(id));
+const bookViews=['preface','counting','algebra-first','descriptive-statistics','outcome-reference'].map(id=>document.getElementById(id));
 const routingHome=document.getElementById('book-home'),routingCover=document.getElementById('book-cover'),routingToolbar=document.getElementById('book-toolbar');
 function openAnchor(){
  const current=document.getElementById(location.hash.slice(1));
  const selected=bookViews.find(view=>current&&(view===current||view.contains(current)));
- routingHome.hidden=!!selected; routingCover.hidden=!!selected; routingToolbar.hidden=!selected;
+ const contentsPage=location.hash==='#contents'||location.hash==='#book-home';
+ routingHome.hidden=!contentsPage; routingCover.hidden=!!selected||contentsPage; routingToolbar.hidden=!selected&&!contentsPage;
  for(const view of bookViews)view.hidden=view!==selected;
  if(!selected){window.scrollTo(0,0);return;}
  if(selected.id==='outcome-reference'&&current!==selected)selected.open=true;
@@ -392,13 +390,23 @@ function openAnchor(){
 window.addEventListener('hashchange',openAnchor);openAnchor();
 (() => {
  const add=document.getElementById('successor-add'), reset=document.getElementById('successor-reset');
- const apples=document.getElementById('successor-apples'), count=document.getElementById('successor-count');
- const icon='<svg viewBox="0 0 34 36" focusable="false"><path d="M17 10c-3-4-10-4-13 1C-2 19 6 33 12 33c3 0 3-1 5-1 3 0 4 1 6 1 6 0 13-14 8-22-3-5-10-5-14-1Z" fill="#b00000"/><path d="M17 11c0-5 2-8 5-9" fill="none" stroke="#38231d" stroke-width="2"/><path d="M19 7c0-4 3-6 7-6-1 4-4 6-7 6Z" fill="#176842"/></svg>';
+ const pile=document.getElementById('successor-potatoes'), count=document.getElementById('successor-count');
+ const instruction=document.getElementById('potato-instruction'),next=document.getElementById('potato-next');
+ const words=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
+ const points=[[24,55,-16],[48,41,20],[69,57,-12],[35,72,8],[60,73,-25],[43,23,3],[74,28,30],[87,48,-10],[17,28,18],[18,75,-6],[55,55,14],[80,75,25]];
+ const icon='<svg viewBox="0 0 44 31" focusable="false"><path d="M42 12c-1-8-10-12-19-11C15 2 4 4 2 12c-2 7 3 14 12 17 10 4 20 1 25-6 3-3 4-8 3-11Z" fill="#b88045" stroke="#694625" stroke-width="1.25"/><path d="M13 8h1m13 7h1m-9 5h1m13 2h1m-12-12h1m-13 6h1" stroke="#76502e" stroke-linecap="round" stroke-width="1.8"/></svg>';
  let units=1;
- function show(previous){apples.innerHTML=icon.repeat(units);count.textContent=previous?previous+' + 1 = '+units+'. The successor of '+previous+' is '+units+'.':'Start with 1 apple.';add.disabled=units>=12;}
+ function show(previous){
+  pile.innerHTML=points.slice(0,units).map(([x,y,r])=>'<span style="left:'+x+'%;top:'+y+'%;--turn:'+r+'deg">'+icon+'</span>').join('');
+  count.textContent=words[units]+(units===1?' potato.':' potatoes.')+(previous?' '+previous+' + 1 = '+units+'.':'');
+  if(units===12){add.setAttribute('aria-disabled','true');instruction.textContent='Twelve potatoes. What would come next?';next.hidden=false;}
+  else{add.removeAttribute('aria-disabled');instruction.textContent='Tap anywhere in the picture to add one.';next.hidden=true;}
+ }
  add.addEventListener('click',()=>{if(units<12){const previous=units;units++;show(previous);}});
  reset.addEventListener('click',()=>{units=1;show();add.focus();});
  show();
+ const pairButton=document.getElementById('reveal-pairs'), result=document.getElementById('matching-result'), grid=document.getElementById('match-grid');
+ pairButton.addEventListener('click',()=>{const reveal=result.hidden;result.hidden=!reveal;grid.classList.toggle('show-pairs',reveal);pairButton.setAttribute('aria-expanded',String(reveal));pairButton.textContent=reveal?'Hide the pairs':'Show the pairs';});
 })();
 const screen=document.getElementById('screen');
 if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
