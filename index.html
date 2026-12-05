@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Junior Cycle Mathematics · Higher Level</title>
-<meta name="description" content="An editable map of the Junior Cycle Mathematics learning outcomes, with the first lesson on sample spaces and counting.">
+<title>Junior Cycle Mathematics</title>
+<meta name="description" content="An editable map of the Junior Cycle Mathematics learning outcomes, with opening lessons on algebra and counting.">
 <style>
 :root{color-scheme:light;--ink:#131313;--paper:#fff;--blue:#00f;--red:#b00000;--line:#d7d7d7}
 *{box-sizing:border-box}html{background:var(--paper)}body{margin:0;color:var(--ink);font:clamp(1rem,2.2vw,1.22rem)/1.5 "Latin Modern Roman", "STIX Two Text", Georgia,serif}
@@ -9,7 +9,7 @@ main{width:min(100%,65rem);min-height:100svh;margin:auto;padding:clamp(1rem,4vw,
 header{margin-bottom:1.55rem;padding-bottom:.9rem;border-bottom:1px solid var(--ink)}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:.45rem}
 h1{display:flex;min-width:0;gap:.34em;align-items:center;font-size:clamp(1.75rem,6.6vw,3.55rem);line-height:1.08;margin:.12em 0}
-h1 span{min-width:0}.mark{width:.82em;height:.82em;flex:none}.level{font-size:clamp(1.4rem,4.2vw,2.22rem);margin:.1em 0 0}
+h1 span{min-width:0}.mark{width:.82em;height:.82em;flex:none}
 h2{font-size:clamp(1.35rem,4vw,2rem);margin:0 0 .45rem}h3{margin:0;font-size:1.13em}h4{margin:.85em 0 .2em;font-size:1.08em}
 a{color:inherit;text-underline-offset:.16em}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 p{margin:.45em 0}.note{font-size:.89em}.strand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 2rem;margin-top:1.4rem}.strand{min-width:0;scroll-margin-top:.8rem;border-top:1px solid var(--ink);padding-top:.55rem}
@@ -23,14 +23,42 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 #screen{position:fixed;right:.3rem;bottom:.3rem;height:44px;width:44px;display:grid;place-items:center;color:inherit;background:white;border:0;cursor:pointer}#screen[hidden]{display:none}#screen svg{width:17px;height:17px}#screen[aria-pressed=true] .enter,#screen[aria-pressed=false] .exit{display:none}
 @media(max-width:680px){.strand-grid{grid-template-columns:1fr}}
 @media print{main{width:auto;padding:0}.menu,#screen{display:none!important}.strand{break-inside:avoid}}
+
+.opening{border-bottom:1px solid var(--ink);padding-bottom:1rem;margin-bottom:1.55rem;scroll-margin-top:.8rem;max-width:48rem}
+.opening h3{margin-top:.7em}
+.starting-equation{font-size:clamp(2rem,7vw,3.8rem);line-height:1.1;margin:.36em 0}
+.history summary{font-size:.92em;margin-top:.7em;text-underline-offset:.18em;text-decoration:underline}
+.history{margin-bottom:.55em}
 </style></head>
 <body><main id="contents">
 <header><div class="top"><h1><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-labelledby="title"><title id="title">Well Connected</title><circle cx="9" cy="9" r="7" fill="#E63329"/><circle cx="35" cy="9" r="7" fill="#3FAE49"/><circle cx="9" cy="35" r="7" fill="#2D7DD2"/><circle cx="35" cy="35" r="7" fill="#1A1A1A"/><circle cx="22" cy="22" r="6" fill="#858585"/></svg><span>Junior Cycle Mathematics</span></h1>
-<details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Strands"><a href="#contents">Contents</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
-<p class="level">Higher Level</p></header>
+<details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Strands"><a href="#contents">Contents</a><a href="#algebra-first">Algebra: first lesson</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
+</header>
+<section class="opening" id="algebra-first" aria-labelledby="algebra-first-title">
+<p class="code">AF.2(c) · U.3</p>
+<h2 id="algebra-first-title">Algebra: start with an equation</h2>
+<p class="starting-equation working" aria-label="Seven plus two equals nine">7 + 2 = 9</p>
+<p>Read it both ways: <strong>seven plus two has the same value as nine</strong>. That’s what the equals sign says. It doesn’t mean “the answer comes next”. Both sides have the same value.</p>
+<h3>Generate an equation</h3>
+<p>Write two different expressions with the same value. For example, <span class="working math">7 + 2 = 6 + 3</span>. Read it from right to left too.</p>
+<h3>Interpret an equation</h3>
+<p>In <span class="working math"><var>x</var> + 2 = 9</span>, the letter stands for a number. The equation tells you that this number plus 2 has the same value as 9. What could <var>x</var> be?</p>
+<details class="check"><summary>Try it: 8 + 4 = □ + 5</summary><p class="working math">□ = 7</p><p>Both sides must be worth 12. Check the right side: 7 + 5 = 12.</p></details>
+<details class="history"><summary>Where did algebra start?</summary>
+<p>Algebra has no single starting date. Nearly four thousand years ago, Babylonian scribes were solving problems we’d now write as equations. In the ninth century, al-Khwārizmī wrote a book on solving equations. The word <em>algebra</em> comes from <em>al-jabr</em> in its title. The familiar <strong>=</strong> sign appeared much later, in Robert Recorde’s <em>The Whetstone of Witte</em> in 1557.</p>
+<p class="note"><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/History_overview/">Early equation-solving</a> · <a href="https://iiif.biblissima.fr/collections/manifest/c82517fd7af8de33e8c2ea47e3c1535808e6227c">Al-Khwārizmī manuscript</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Recorde/">Recorde and the equals sign</a></p></details>
+<p class="note"><a href="https://curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">AF.2(c), Junior Cycle specification</a>: “use the concept of equality to generate and interpret equations”.</p>
+</section>
 <h2>Learning outcomes</h2>
 <p class="note">Select an outcome to read a short teaching summary. The codes follow the specification; the wording here is a working draft.</p>
-<div class="strand-grid"><section class="strand" id="unifying" aria-labelledby="unifying-title"><h3 id="unifying-title">Unifying strand</h3><p class="note">Ideas that run through every chapter</p><ul class="outcomes"><li id="u-1"><details><summary><span class="code">U.1</span><span class="label">Know the building blocks</span></summary><div class="outcome-body"><p>Explain the key ideas and methods in each strand.</p></div></details></li>
+<div class="strand-grid"><section class="strand" id="algebra" aria-labelledby="algebra-title"><h3 id="algebra-title">Algebra and functions</h3><p class="note">Patterns, expressions and relationships</p><ul class="outcomes"><li id="af-1"><details><summary><span class="code">AF.1</span><span class="label">Patterns and relationships</span></summary><div class="outcome-body"><p>Use tables, graphs, words or algebra to describe a pattern and distinguish types of change.</p></div></details></li>
+<li id="af-2"><details><summary><span class="code">AF.2</span><span class="label">Variables and expressions</span></summary><div class="outcome-body"><p>Let letters stand for numbers, substitute values and use equality to make sense of equations.</p><p><a href="#algebra-first">Open the first algebra lesson</a>.</p></div></details></li>
+<li id="af-3"><details><summary><span class="code">AF.3</span><span class="label">Operate on expressions</span></summary><div class="outcome-body"><p>Simplify, expand, divide or factorise the forms specified for the course.</p></div></details></li>
+<li id="af-4"><details><summary><span class="code">AF.4</span><span class="label">Solve equations and inequalities</span></summary><div class="outcome-body"><p>Use algebra, graphs and other strategies to solve the specified linear, quadratic and simultaneous equations and linear inequalities.</p></div></details></li>
+<li id="af-5"><details><summary><span class="code">AF.5</span><span class="label">Build a quadratic from its roots</span></summary><div class="outcome-body"><p>Construct a quadratic equation when its integer roots are given.</p></div></details></li>
+<li id="af-6"><details><summary><span class="code">AF.6</span><span class="label">Change the subject</span></summary><div class="outcome-body"><p>Rearrange a formula so the required variable is on its own.</p></div></details></li>
+<li id="af-7"><details><summary><span class="code">AF.7</span><span class="label">Functions and graphs</span></summary><div class="outcome-body"><p>Interpret functions in different forms. Use graphs to estimate solutions and explain what the shape tells you.</p></div></details></li></ul></section>
+<section class="strand" id="unifying" aria-labelledby="unifying-title"><h3 id="unifying-title">Unifying strand</h3><p class="note">Ideas that run through every chapter</p><ul class="outcomes"><li id="u-1"><details><summary><span class="code">U.1</span><span class="label">Know the building blocks</span></summary><div class="outcome-body"><p>Explain the key ideas and methods in each strand.</p></div></details></li>
 <li id="u-2"><details><summary><span class="code">U.2</span><span class="label">Choose and use a procedure</span></summary><div class="outcome-body"><p>Carry out the method accurately and choose it when it suits the problem.</p></div></details></li>
 <li id="u-3"><details><summary><span class="code">U.3</span><span class="label">Understand equality</span></summary><div class="outcome-body"><p>Read an equals sign as a statement that both expressions have the same value.</p></div></details></li>
 <li id="u-4"><details><summary><span class="code">U.4</span><span class="label">Switch representations</span></summary><div class="outcome-body"><p>Show the same idea with numbers, algebra, a graph, a physical model or words. Compare what each version makes visible.</p></div></details></li>
@@ -54,13 +82,6 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <li id="gt-4"><details><summary><span class="code">GT.4</span><span class="label">Trigonometry</span></summary><div class="outcome-body"><p>Use sine, cosine and tangent in right-angled triangles. Work backwards from a ratio to an angle.</p></div></details></li>
 <li id="gt-5"><details><summary><span class="code">GT.5</span><span class="label">Coordinate geometry</span></summary><div class="outcome-body"><p>Use coordinates, distances, midpoints, slopes and equations of lines to reason about points and line segments.</p></div></details></li>
 <li id="gt-6"><details><summary><span class="code">GT.6</span><span class="label">Transformations</span></summary><div class="outcome-body"><p>Draw and recognise translations, rotations and reflections, and identify lines of symmetry.</p></div></details></li></ul></section>
-<section class="strand" id="algebra" aria-labelledby="algebra-title"><h3 id="algebra-title">Algebra and functions</h3><p class="note">Patterns, expressions and relationships</p><ul class="outcomes"><li id="af-1"><details><summary><span class="code">AF.1</span><span class="label">Patterns and relationships</span></summary><div class="outcome-body"><p>Use tables, graphs, words or algebra to describe a pattern and distinguish types of change.</p></div></details></li>
-<li id="af-2"><details><summary><span class="code">AF.2</span><span class="label">Variables and expressions</span></summary><div class="outcome-body"><p>Let letters stand for numbers, substitute values and use equality to make sense of equations.</p></div></details></li>
-<li id="af-3"><details><summary><span class="code">AF.3</span><span class="label">Operate on expressions</span></summary><div class="outcome-body"><p>Simplify, expand, divide or factorise the forms specified for the course.</p></div></details></li>
-<li id="af-4"><details><summary><span class="code">AF.4</span><span class="label">Solve equations and inequalities</span></summary><div class="outcome-body"><p>Use algebra, graphs and other strategies to solve the specified linear, quadratic and simultaneous equations and linear inequalities.</p></div></details></li>
-<li id="af-5"><details><summary><span class="code">AF.5</span><span class="label">Build a quadratic from its roots</span></summary><div class="outcome-body"><p>Construct a quadratic equation when its integer roots are given.</p></div></details></li>
-<li id="af-6"><details><summary><span class="code">AF.6</span><span class="label">Change the subject</span></summary><div class="outcome-body"><p>Rearrange a formula so the required variable is on its own.</p></div></details></li>
-<li id="af-7"><details><summary><span class="code">AF.7</span><span class="label">Functions and graphs</span></summary><div class="outcome-body"><p>Interpret functions in different forms. Use graphs to estimate solutions and explain what the shape tells you.</p></div></details></li></ul></section>
 <section class="strand" id="statistics" aria-labelledby="statistics-title"><h3 id="statistics-title">Statistics and probability</h3><p class="note">Experiments, chances and data</p><ul class="outcomes"><li id="sp-1"><details><summary><span class="code">SP.1</span><span class="label">Sample spaces and counting</span></summary><div class="outcome-body"><p>List the possible outcomes systematically. Use trees or two-way tables where they fit, and multiply the choices across stages when the branch counts match.</p><section aria-labelledby="sample-spaces-title"><h4 id="sample-spaces-title">List first. Then multiply.</h4>
 <p>Toss a coin three times. List the outcomes in order so you can check none is missing.</p>
 <div class="arrangements" role="list" aria-label="All eight sequences of heads and tails"><span role="listitem">HHH</span><span role="listitem">HHT</span><span role="listitem">HTH</span><span role="listitem">HTT</span><span role="listitem">THH</span><span role="listitem">THT</span><span role="listitem">TTH</span><span role="listitem">TTT</span></div>
