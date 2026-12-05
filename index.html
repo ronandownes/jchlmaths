@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Junior Cycle Mathematics</title>
-<meta name="description" content="An editable map of the Junior Cycle Mathematics learning outcomes, with the first chapter on counting and a separate curriculum index.">
+<title>First Steps in Maths | A Junior Cycle Maths course</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='6' r='4' fill='%232d7dd2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%233fae49'/%3E%3Ccircle cx='16' cy='26' r='4' fill='%23e63329'/%3E%3C/svg%3E">
+<meta name="description" content="First Steps in Maths, a Junior Cycle Maths course by Ronan J. Downes.">
 <style>
 :root{color-scheme:light;--ink:#131313;--paper:#fff;--blue:#00f;--red:#b00000;--line:#d7d7d7}
 *{box-sizing:border-box}html{background:var(--paper)}body{margin:0;color:var(--ink);font:clamp(1rem,2.2vw,1.22rem)/1.5 "Latin Modern Roman", "STIX Two Text", Georgia,serif}
@@ -111,6 +112,29 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 #recent-rainfall{padding-bottom:.65em;margin-bottom:1em;border-bottom:1px solid var(--rain-rule)}
 @media(max-width:440px){.rain-table th,.rain-table td{padding:.15em .3em}.rain-reveal{padding-right:0}}
 @media print{.rain-figure{break-inside:avoid}#descriptive-statistics{max-width:none}}
+/* Book cover, contents and the first lesson */
+.book-header{border:0;padding:0;margin:0 0 1.15rem}
+.book-cover{text-align:center;max-width:45rem;margin:0 auto;padding:clamp(1.75rem,8vw,5.75rem) .15rem clamp(1.4rem,4vw,2.7rem);border-bottom:1px solid var(--ink)}
+.book-cover h1{display:block;font-size:clamp(2rem,7.2vw,4.1rem);letter-spacing:.045em;font-weight:600;line-height:1.04;margin:0;text-transform:uppercase}
+.book-subtitle{font-size:clamp(1rem,3vw,1.35rem);margin:.9em 0}
+.book-author{margin:1.1em 0 0;font-size:1.16em}.book-author span{display:block;font-variant:small-caps;font-size:.7em;letter-spacing:.12em;margin-bottom:.3em}
+.book-toolbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);max-width:48rem}
+.book-toolbar>a{padding:.55em 0}.book-toolbar .menu nav{min-width:12rem}
+.chapter-contents{max-width:45rem;margin:1.3rem auto}
+.chapter-contents h2{font-size:1.38em;margin:.2em 0 .45em}
+.chapter-contents ol{display:block;list-style:none;padding:0;margin:0}
+.chapter-contents li{border-top:1px solid var(--line)}
+.chapter-contents li:last-child{border-bottom:1px solid var(--line)}
+.chapter-contents a{display:grid;grid-template-columns:2em minmax(0,1fr);column-gap:.6em;align-items:baseline;padding:.58em .16em;text-decoration:none}
+.chapter-contents a:hover strong{text-decoration:underline}.chapter-contents a:hover{background:#f8f8f8}
+.chapter-number{font-variant-numeric:tabular-nums;color:#176842}.chapter-contents small{grid-column:2;font-size:.83em}
+#successor{max-width:41rem;margin-bottom:1.2em}
+.definition-unit{border:1px solid #176842;padding:.6em .8em;max-width:36rem;margin:.75em 0}
+.definition-unit strong{color:#176842;font-size:.85em}.definition-unit p{margin:.16em 0 0}
+.successor-demo{margin:.75em 0}.successor-actions{display:flex;gap:.45rem;flex-wrap:wrap}
+.successor-actions button{min-height:44px}.successor-actions button:disabled{opacity:.55;cursor:default}
+.successor-apples{display:flex;gap:.28em;flex-wrap:wrap;margin:.55em 0}.successor-apples svg{width:1.62em;height:1.72em}
+@media print{.book-toolbar,.successor-actions{display:none!important}.book-cover{padding:1em 0}}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="count-strawberry" viewBox="0 0 84 70">
@@ -122,13 +146,40 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
  </g>
 </symbol>
 </defs></svg><main id="contents">
-<header><div class="top"><h1><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-labelledby="title"><title id="title">Well Connected</title><circle cx="9" cy="9" r="7" fill="#E63329"/><circle cx="35" cy="9" r="7" fill="#3FAE49"/><circle cx="9" cy="35" r="7" fill="#2D7DD2"/><circle cx="35" cy="35" r="7" fill="#1A1A1A"/><circle cx="22" cy="22" r="6" fill="#858585"/></svg><span>Junior Cycle Mathematics</span></h1>
-<details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Strands"><a href="#counting">1 · Counting</a><a href="#algebra-first">Algebra</a><a href="#descriptive-statistics">Descriptive Statistics</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
+<header class="book-header">
+<div class="book-cover" id="book-cover">
+<h1>First Steps in Maths</h1>
+<p class="book-subtitle">A Junior Cycle Maths course</p>
+<p class="book-author"><span>By</span> Ronan J. Downes</p>
+</div>
+<div class="book-toolbar" id="book-toolbar"><a href="#contents">← Contents</a><details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Book navigation"><a href="#contents">Home · Contents</a><a href="#counting">1 · Units and successors</a><a href="#algebra-first">Algebra</a><a href="#descriptive-statistics">Descriptive Statistics</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
 </header>
-<nav class="chapter-contents" aria-label="Table of contents"><h2>Contents</h2><ol><li><a href="#counting">Counting</a></li><li><a href="#algebra-first">Algebra</a></li><li><a href="#descriptive-statistics">Descriptive Statistics</a></li></ol></nav>
+<nav class="chapter-contents" id="book-home" aria-label="Table of contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="#counting"><span class="chapter-number">1</span><strong>Units and successors</strong><small>Start with one. See what adding one does.</small></a></li>
+<li><a href="#algebra-first"><span class="chapter-number">2</span><strong>Algebra</strong><small>Start with equality and unknowns.</small></a></li>
+<li><a href="#descriptive-statistics"><span class="chapter-number">3</span><strong>Descriptive Statistics</strong><small>Read real rainfall charts and compare places.</small></a></li>
+<li><a href="#outcome-reference"><span class="chapter-number">↗</span><strong>Learning outcomes</strong><small>Junior Cycle reference.</small></a></li>
+</ol>
+</nav>
 <section class="opening" id="counting" aria-labelledby="counting-title">
 <p class="code">Chapter 1</p>
-<h2 id="counting-title">Counting</h2>
+<h2 id="counting-title">Units and successors</h2>
+<section id="successor" aria-labelledby="successor-title">
+<h3 id="successor-title">What’s your one?</h3>
+<p>Pick up one thing. One pencil. One book. One apple. If we’re counting apples, <strong>one apple is our unit</strong>.</p>
+<p>Start with one apple. Put <strong>one more</strong> beside it. Now put one more beside those. You don’t double what’s there. You add exactly one each time.</p>
+<aside class="definition-unit" aria-label="Definition to learn"><strong>Definition · Learn this</strong><p>The successor of a counting number is the number you get by adding 1.</p></aside>
+<div class="successor-demo">
+<p id="successor-count" aria-live="polite">Start with 1 apple.</p>
+<div id="successor-apples" class="successor-apples" aria-hidden="true"></div>
+<div class="successor-actions"><button type="button" class="count-again" id="successor-add">Add 1</button> <button type="button" class="count-again" id="successor-reset">Start again</button></div>
+</div>
+<p class="math">1, 2, 3, 4, 5, …</p>
+<p>The three dots are an <strong>ellipsis</strong>. Here they mean the list continues. However far you’ve gone, you can always add 1 again.</p>
+</section>
+<h3>Now count a group</h3>
 <section class="choice-exercise" id="unit-exercise" aria-labelledby="unit-exercise-title">
 <h3 id="unit-exercise-title" tabindex="-1">Help me count the strawberries.</h3>
 <p>Click to count. One strawberry is one unit.</p>
@@ -324,11 +375,31 @@ playCount(false);
 const menu=document.getElementById('menu');
 menu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
+const bookViews=['counting','algebra-first','descriptive-statistics','outcome-reference'].map(id=>document.getElementById(id));
+const routingHome=document.getElementById('book-home'),routingCover=document.getElementById('book-cover'),routingToolbar=document.getElementById('book-toolbar');
 function openAnchor(){
  const current=document.getElementById(location.hash.slice(1));
- if(current?.matches('.outcomes li, .strand')){document.getElementById('outcome-reference').open=true;if(current.matches('.outcomes li'))current.querySelector('details').open=true;current.scrollIntoView();}
+ const selected=bookViews.find(view=>current&&(view===current||view.contains(current)));
+ routingHome.hidden=!!selected; routingCover.hidden=!!selected; routingToolbar.hidden=!selected;
+ for(const view of bookViews)view.hidden=view!==selected;
+ if(!selected){window.scrollTo(0,0);return;}
+ if(selected.id==='outcome-reference'&&current!==selected)selected.open=true;
+ if(selected===current&&selected.id==='outcome-reference')selected.open=true;
+ let row=current.closest('.outcomes li');if(row)row.querySelector('details').open=true;
+ for(let details=current.matches('details')?current:current.closest('details');details;details=details.parentElement?.closest('details'))details.open=true;
+ window.requestAnimationFrame(()=>current===selected?window.scrollTo(0,0):current.scrollIntoView());
 }
 window.addEventListener('hashchange',openAnchor);openAnchor();
+(() => {
+ const add=document.getElementById('successor-add'), reset=document.getElementById('successor-reset');
+ const apples=document.getElementById('successor-apples'), count=document.getElementById('successor-count');
+ const icon='<svg viewBox="0 0 34 36" focusable="false"><path d="M17 10c-3-4-10-4-13 1C-2 19 6 33 12 33c3 0 3-1 5-1 3 0 4 1 6 1 6 0 13-14 8-22-3-5-10-5-14-1Z" fill="#b00000"/><path d="M17 11c0-5 2-8 5-9" fill="none" stroke="#38231d" stroke-width="2"/><path d="M19 7c0-4 3-6 7-6-1 4-4 6-7 6Z" fill="#176842"/></svg>';
+ let units=1;
+ function show(previous){apples.innerHTML=icon.repeat(units);count.textContent=previous?previous+' + 1 = '+units+'. The successor of '+previous+' is '+units+'.':'Start with 1 apple.';add.disabled=units>=12;}
+ add.addEventListener('click',()=>{if(units<12){const previous=units;units++;show(previous);}});
+ reset.addEventListener('click',()=>{units=1;show();add.focus();});
+ show();
+})();
 const screen=document.getElementById('screen');
 if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
  screen.hidden=false;
