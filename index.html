@@ -192,7 +192,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p class="book-author"><span>By</span> Ronan J. Downes</p>
 <p class="cover-links"><a href="#preface">Open the book →</a><a href="#contents">Contents</a></p>
 </div>
-<div class="book-toolbar" id="book-toolbar"><a href="#contents">← Contents</a><details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Book navigation"><a href="#cover">Title page</a><a href="#preface">Preface</a><a href="#contents">Contents</a><a href="#counting">1 · Units and successors</a><a href="#algebra-first">Algebra</a><a href="#descriptive-statistics">Descriptive Statistics</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
+<div class="book-toolbar" id="book-toolbar"><a href="#contents">← Contents</a><details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Book navigation"><a href="#cover">Title page</a><a href="#preface">Preface</a><a href="#contents">Contents</a><a href="#counting">1 · Units and successors</a><a href="#algebra-first">Algebra</a><a href="#simultaneous-equations">Simultaneous equations</a><a href="#descriptive-statistics">Descriptive Statistics</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
 </header>
 <section class="opening book-preface" id="preface" aria-labelledby="preface-title">
 <h2 id="preface-title">Preface</h2>
@@ -208,6 +208,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <ol>
 <li><a href="#counting"><span class="chapter-number">1</span><strong>Units and successors</strong><small>Start with one, then skip-count to discover multiples and factors.</small></a></li>
 <li><a href="#algebra-first"><span class="chapter-number">2</span><strong>Algebra</strong><small>Start with equality and unknowns.</small></a></li>
+<li><a href="#simultaneous-equations"><span class="chapter-number">2a</span><strong>Simultaneous equations</strong><small>Work out two prices from two clues.</small></a></li>
 <li><a href="#descriptive-statistics"><span class="chapter-number">3</span><strong>Descriptive Statistics</strong><small>Read real rainfall charts and compare places.</small></a></li>
 <li><a href="#outcome-reference"><span class="chapter-number">↗</span><strong>Learning outcomes</strong><small>Junior Cycle reference.</small></a></li>
 </ol>
@@ -318,6 +319,30 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p>Algebra has no single starting date. Nearly four thousand years ago, Babylonian scribes were solving problems we’d now write as equations. In the ninth century, al-Khwārizmī wrote a book on solving equations. The word <em>algebra</em> comes from <em>al-jabr</em> in its title. The familiar <strong>=</strong> sign appeared much later, in Robert Recorde’s <em>The Whetstone of Witte</em> in 1557.</p>
 <p class="note"><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/History_overview/">Early equation-solving</a> · <a href="https://iiif.biblissima.fr/collections/manifest/c82517fd7af8de33e8c2ea47e3c1535808e6227c">Al-Khwārizmī manuscript</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Recorde/">Recorde and the equals sign</a></p></details>
 <p class="note"><a href="https://curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">AF.2(c), Junior Cycle specification</a>: “use the concept of equality to generate and interpret equations”.</p>
+<p><a href="#simultaneous-equations">Next: two orders at the chipper →</a></p>
+</section>
+<section class="opening" id="simultaneous-equations" aria-labelledby="simultaneous-title">
+<p class="lesson-kicker">Algebra · Simultaneous equations</p>
+<h2 id="simultaneous-title">Two orders at the chipper</h2>
+<p>A burger always costs the same, and so does a portion of chips. There are no meal deals. Let <var>b</var> be the price of a burger and <var>c</var> the price of a portion of chips, in euro.</p>
+<h3>1. A bigger order isn’t always a new clue</h3>
+<p>Two burgers and three portions of chips cost €17. Four burgers and six portions cost €34.</p>
+<p class="working math">2<var>b</var> + 3<var>c</var> = 17<br>4<var>b</var> + 6<var>c</var> = 34</p>
+<p>What can you work out from those bills? Make a guess before opening the check.</p>
+<details class="check"><summary>Check: did doubling help?</summary><p>The second bill is just double the first. It gives no new information. But the first bill gives limits: if prices can’t be negative, a burger costs at most €8.50, and a portion of chips at most €17 ÷ 3. On a graph of the two prices, the bills describe the same line. Its part in the non-negative quadrant is a line segment, not a single price pair. The endpoints would make one item free.</p><p>Guessing that the burger costs more is reasonable. Neither bill proves it.</p></details>
+<h3>2. Same chips, one extra burger</h3>
+<p>Instead, suppose three burgers and three portions of chips cost €21. Compare this with the €17 order. What changed?</p>
+<details class="check"><summary>Check: subtract to eliminate</summary><p>The chips cancel. The only difference is one burger, so it costs €21 − €17 = €4. Back in the first bill, two burgers cost €8. That leaves €9 for three portions of chips, or €3 each. On a graph the two different lines meet at the price pair (4, 3).</p></details>
+<aside class="definition-unit" aria-label="Definition to learn"><strong>Definition · Learn this</strong><p>A solution to simultaneous equations is a set of values that makes all the equations true at once.</p></aside>
+<h3>3. A swap: scale first, then add</h3>
+<p>Here’s another pair of clues from the same chipper. Two burgers and one portion of chips cost €11. Now imagine a customer swaps two portions of chips for three burgers and pays €6 extra. Chips taken off the order count as negative quantities, not negative prices.</p>
+<p class="working math">2<var>b</var> + <var>c</var> = 11<br>3<var>b</var> − 2<var>c</var> = 6</p>
+<p>Which equation would you scale, by how much, and would you add or subtract?</p>
+<details class="check"><summary>Check: scale, then add to eliminate</summary><p>Double the first equation to get 4<var>b</var> + 2<var>c</var> = 22. Add the swap equation. The +2<var>c</var> and −2<var>c</var> cancel. That gives 7<var>b</var> = 28, so <var>b</var> = 4. Substituting into 2<var>b</var> + <var>c</var> = 11 gives <var>c</var> = 3.</p></details>
+<h3>Try it on your own: tickets to the match</h3>
+<p>One adult ticket and one student ticket cost €12. At the ticket desk, swapping two student tickets for three adult tickets costs €16 extra. Find both ticket prices and explain why you added or subtracted the equations. Work on paper or explain your reasoning aloud.</p>
+<details class="check"><summary>Hint</summary><p>Write the swap as three adult tickets minus two student tickets. How can you make a positive two in front of the student price in the other equation?</p></details>
+<details class="check"><summary>Check your answer</summary><p>Double the first equation to get 2<var>a</var> + 2<var>s</var> = 24. Add 3<var>a</var> − 2<var>s</var> = 16 to get 5<var>a</var> = 40. An adult ticket is €8 and a student ticket is €4. Check: 3 × €8 − 2 × €4 = €16.</p></details>
 </section>
 <section class="opening" id="descriptive-statistics" aria-labelledby="descriptive-statistics-title">
 <p class="lesson-kicker">Statistics · Reading data</p>
@@ -443,7 +468,7 @@ function tallyGroups(n){return [Math.min(5,n),Math.max(0,n-5)].filter(Boolean);}
 const menu=document.getElementById('menu');
 menu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
-const bookViews=['preface','counting','algebra-first','descriptive-statistics','outcome-reference'].map(id=>document.getElementById(id));
+const bookViews=['preface','counting','algebra-first','simultaneous-equations','descriptive-statistics','outcome-reference'].map(id=>document.getElementById(id));
 const routingHome=document.getElementById('book-home'),routingCover=document.getElementById('book-cover'),routingToolbar=document.getElementById('book-toolbar');
 function openAnchor(){
  const current=document.getElementById(location.hash.slice(1));
