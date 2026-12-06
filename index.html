@@ -319,7 +319,16 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p>Algebra has no single starting date. Nearly four thousand years ago, Babylonian scribes were solving problems we’d now write as equations. In the ninth century, al-Khwārizmī wrote a book on solving equations. The word <em>algebra</em> comes from <em>al-jabr</em> in its title. The familiar <strong>=</strong> sign appeared much later, in Robert Recorde’s <em>The Whetstone of Witte</em> in 1557.</p>
 <p class="note"><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/History_overview/">Early equation-solving</a> · <a href="https://iiif.biblissima.fr/collections/manifest/c82517fd7af8de33e8c2ea47e3c1535808e6227c">Al-Khwārizmī manuscript</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Recorde/">Recorde and the equals sign</a></p></details>
 <p class="note"><a href="https://curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">AF.2(c), Junior Cycle specification</a>: “use the concept of equality to generate and interpret equations”.</p>
+<section class="chapter-passage" id="scale-an-equation" aria-labelledby="scale-an-equation-title">
+<h3 id="scale-an-equation-title">Manipulating expressions: scale an equation</h3>
+<p>When you multiply an expression by a positive number, multiply <strong>every term</strong>. For example, 3(2<var>x</var> + 4) = 6<var>x</var> + 12.</p>
+<p>An equation has two sides. To triple the equation 2<var>x</var> + 4 = 10, triple <strong>both sides</strong>:</p>
+<p class="working math">3(2<var>x</var> + 4) = 3 × 10<br>6<var>x</var> + 12 = 30</p>
+<p>You can divide both sides by 3 to get back to the original equation. That’s why the scaled equation has exactly the same solutions.</p>
+<p>Try it on your own: multiply 3<var>x</var> − 2 = 7 by 4. Which three terms change?</p>
+<details class="check"><summary>Check your answer</summary><p>12<var>x</var> − 8 = 28. The −2 is multiplied by 4 as well, so it stays negative. Leaving the 7 unchanged would change the equation’s solution.</p></details>
 <p><a href="#simultaneous-equations">Next: two orders at the chipper →</a></p>
+</section>
 </section>
 <section class="opening" id="simultaneous-equations" aria-labelledby="simultaneous-title">
 <p class="lesson-kicker">Algebra · Simultaneous equations</p>
@@ -329,15 +338,15 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p>Two burgers and three portions of chips cost €17. Four burgers and six portions cost €34.</p>
 <p class="working math">2<var>b</var> + 3<var>c</var> = 17<br>4<var>b</var> + 6<var>c</var> = 34</p>
 <p>What can you work out from those bills? Make a guess before opening the check.</p>
-<details class="check"><summary>Check: did doubling help?</summary><p>The second bill is just double the first. It gives no new information. But the first bill gives limits: if prices can’t be negative, a burger costs at most €8.50, and a portion of chips at most €17 ÷ 3. On a graph of the two prices, the bills describe the same line. Its part in the non-negative quadrant is a line segment, not a single price pair. The endpoints would make one item free.</p><p>Guessing that the burger costs more is reasonable. Neither bill proves it.</p></details>
+<details class="check"><summary>Check: did doubling help?</summary><p>The second bill is just double the first. It gives no new information. We call these two equations <strong>linearly dependent</strong>: one is a multiple of the other. But the first bill gives limits: if prices can’t be negative, a burger costs at most €8.50, and a portion of chips at most €17 ÷ 3. On a graph of the two prices, the bills describe the same line. Its part in the non-negative quadrant is a line segment, not a single price pair. The endpoints would make one item free.</p><p>Guessing that the burger costs more is reasonable. Neither bill proves it.</p></details>
 <h3>2. Same chips, one extra burger</h3>
 <p>Instead, suppose three burgers and three portions of chips cost €21. Compare this with the €17 order. What changed?</p>
-<details class="check"><summary>Check: subtract to eliminate</summary><p>The chips cancel. The only difference is one burger, so it costs €21 − €17 = €4. Back in the first bill, two burgers cost €8. That leaves €9 for three portions of chips, or €3 each. On a graph the two different lines meet at the price pair (4, 3).</p></details>
+<details class="check"><summary>Check: subtract to eliminate</summary><p>These two equations are <strong>linearly independent</strong>: the second is not a scaled copy of the first. The chips cancel. The only difference is one burger, so it costs €21 − €17 = €4. Back in the first bill, two burgers cost €8. That leaves €9 for three portions of chips, or €3 each. On a graph the two different lines meet at the price pair (4, 3).</p></details>
 <aside class="definition-unit" aria-label="Definition to learn"><strong>Definition · Learn this</strong><p>A solution to simultaneous equations is a set of values that makes all the equations true at once.</p></aside>
 <h3>3. A swap: scale first, then add</h3>
 <p>Here’s another pair of clues from the same chipper. Two burgers and one portion of chips cost €11. Now imagine a customer swaps two portions of chips for three burgers and pays €6 extra. Chips taken off the order count as negative quantities, not negative prices.</p>
 <p class="working math">2<var>b</var> + <var>c</var> = 11<br>3<var>b</var> − 2<var>c</var> = 6</p>
-<p>Which equation would you scale, by how much, and would you add or subtract?</p>
+<p>Which equation would you scale, by how much, and would you add or subtract? <a href="#scale-an-equation">Practise scaling an equation first.</a></p>
 <details class="check"><summary>Check: scale, then add to eliminate</summary><p>Double the first equation to get 4<var>b</var> + 2<var>c</var> = 22. Add the swap equation. The +2<var>c</var> and −2<var>c</var> cancel. That gives 7<var>b</var> = 28, so <var>b</var> = 4. Substituting into 2<var>b</var> + <var>c</var> = 11 gives <var>c</var> = 3.</p></details>
 <h3>Try it on your own: tickets to the match</h3>
 <p>One adult ticket and one student ticket cost €12. At the ticket desk, swapping two student tickets for three adult tickets costs €16 extra. Find both ticket prices and explain why you added or subtracted the equations. Work on paper or explain your reasoning aloud.</p>
@@ -408,7 +417,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p class="note">Select an outcome to read a short teaching summary. The codes follow the specification; the wording here is a working draft.</p>
 <div class="strand-grid"><section class="strand" id="algebra" aria-labelledby="algebra-title"><h3 id="algebra-title">Algebra and functions</h3><p class="note">Patterns, expressions and relationships</p><ul class="outcomes"><li id="af-1"><details><summary><span class="code">AF.1</span><span class="label">Patterns and relationships</span></summary><div class="outcome-body"><p>Use tables, graphs, words or algebra to describe a pattern and distinguish types of change.</p></div></details></li>
 <li id="af-2"><details><summary><span class="code">AF.2</span><span class="label">Variables and expressions</span></summary><div class="outcome-body"><p>Let letters stand for numbers, substitute values and use equality to make sense of equations.</p><p><a href="#algebra-first">Open the first algebra lesson</a>.</p></div></details></li>
-<li id="af-3"><details><summary><span class="code">AF.3</span><span class="label">Operate on expressions</span></summary><div class="outcome-body"><p>Simplify, expand, divide or factorise the forms specified for the course.</p></div></details></li>
+<li id="af-3"><details><summary><span class="code">AF.3</span><span class="label">Operate on expressions</span></summary><div class="outcome-body"><p>Simplify, expand, divide or factorise the forms specified for the course.</p><p><a href="#scale-an-equation">Practise scaling expressions and equations</a>.</p></div></details></li>
 <li id="af-4"><details><summary><span class="code">AF.4</span><span class="label">Solve equations and inequalities</span></summary><div class="outcome-body"><p>Use algebra, graphs and other strategies to solve the specified linear, quadratic and simultaneous equations and linear inequalities.</p></div></details></li>
 <li id="af-5"><details><summary><span class="code">AF.5</span><span class="label">Build a quadratic from its roots</span></summary><div class="outcome-body"><p>Construct a quadratic equation when its integer roots are given.</p></div></details></li>
 <li id="af-6"><details><summary><span class="code">AF.6</span><span class="label">Change the subject</span></summary><div class="outcome-body"><p>Rearrange a formula so the required variable is on its own.</p></div></details></li>
