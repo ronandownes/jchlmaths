@@ -525,7 +525,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.ope
 const bookViews=['preface','counting','algebra-first','simultaneous-equations','question-gallery','descriptive-statistics','outcome-reference'].map(id=>document.getElementById(id));
 const routingHome=document.getElementById('book-home'),routingCover=document.getElementById('book-cover'),routingToolbar=document.getElementById('book-toolbar');
 function openAnchor(){
- const current=document.getElementById(location.hash.slice(1));
+ const fragment=location.hash.slice(1);
+ const current=document.getElementById(fragment.startsWith('question-gallery/')?'question-gallery':fragment);
  const selected=bookViews.find(view=>current&&(view===current||view.contains(current)));
  const contentsPage=location.hash==='#contents'||location.hash==='#book-home';
  routingHome.hidden=!contentsPage; routingCover.hidden=!!selected||contentsPage; routingToolbar.hidden=!selected&&!contentsPage;
