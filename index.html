@@ -174,6 +174,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .remainder-table th,.remainder-table td{border-block:1px solid var(--line);padding:.28em .45em}
 .remainder-table thead th{border-block-start:1px solid var(--ink)}
 .loose-ten{gap:.28em}.make-ten button{min-height:44px}
+#counting{position:relative}.count-intention{border-left:3px solid #287349;padding:.2rem .65rem;font-size:.95rem;margin:.5rem 0 1.1rem}.count-intention strong{color:#176842}.frayer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#d7e2ee;border:1px solid #d7e2ee;margin-top:.7rem}.frayer-grid>div{background:white;padding:.7rem;min-width:0}.frayer-grid p{margin:.25rem 0}.fr-step{display:inline-flex;align-items:center;gap:.45rem;vertical-align:middle;color:#174b91}.fr-die{width:2.45rem;height:2.45rem}.fr-note{font-size:.92em}.first-potato-unit{color:#176842;font-weight:bold}@media(min-width:1200px){.count-intention{position:absolute;top:2.2rem;left:100%;margin-left:.45rem;writing-mode:vertical-rl;max-height:23rem;line-height:1.55;border-left:0;border-top:3px solid #287349}}@media(max-width:440px){.frayer-grid{grid-template-columns:1fr}}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="count-strawberry" viewBox="0 0 84 70">
@@ -192,7 +193,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <p class="book-author"><span>By</span> Ronan J. Downes</p>
 <p class="cover-links"><a href="#preface">Open the book →</a><a href="#contents">Contents</a></p>
 </div>
-<div class="book-toolbar" id="book-toolbar"><a href="#contents">← Contents</a><details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Book navigation"><a href="#cover">Title page</a><a href="#preface">Preface</a><a href="#contents">Contents</a><a href="#counting">1 · Units and successors</a><a href="#algebra-first">Algebra</a><a href="#simultaneous-equations">Simultaneous equations</a><a href="#descriptive-statistics">Descriptive Statistics</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
+<div class="book-toolbar" id="book-toolbar"><a href="#contents">← Contents</a><details class="menu" id="menu"><summary aria-label="Contents menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Book navigation"><a href="#cover">Title page</a><a href="#preface">Preface</a><a href="#contents">Contents</a><a href="#counting">1 · Units, successors and natural numbers</a><a href="#algebra-first">Algebra</a><a href="#simultaneous-equations">Simultaneous equations</a><a href="#descriptive-statistics">Descriptive Statistics</a><a href="#outcome-reference">Learning outcomes</a><a href="#unifying">Unifying strand</a><a href="#number">Number</a><a href="#geometry">Geometry and trigonometry</a><a href="#algebra">Algebra and functions</a><a href="#statistics">Statistics and probability</a></nav></details></div>
 </header>
 <section class="opening book-preface" id="preface" aria-labelledby="preface-title">
 <h2 id="preface-title">Preface</h2>
@@ -206,7 +207,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <h2>Contents</h2>
 <p class="contents-preface"><a href="#preface">Preface</a></p>
 <ol>
-<li><a href="#counting"><span class="chapter-number">1</span><strong>Units and successors</strong><small>Start with one, then skip-count to discover multiples and factors.</small></a></li>
+<li><a href="#counting"><span class="chapter-number">1</span><strong>Units, successors and natural numbers</strong><small>Start with one, then skip-count to discover multiples and factors.</small></a></li>
 <li><a href="#algebra-first"><span class="chapter-number">2</span><strong>Algebra</strong><small>Start with equality and unknowns.</small></a></li>
 <li><a href="#simultaneous-equations"><span class="chapter-number">2a</span><strong>Simultaneous equations</strong><small>Work out two prices from two clues.</small></a></li>
 <li><a href="#descriptive-statistics"><span class="chapter-number">3</span><strong>Descriptive Statistics</strong><small>Read real rainfall charts and compare places.</small></a></li>
@@ -215,21 +216,34 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 </nav>
 <section class="opening" id="counting" aria-labelledby="counting-title">
 <p class="code">Chapter 1</p>
-<h2 id="counting-title">Units and successors</h2>
+<h2 id="counting-title">Units, successors and natural numbers</h2>
+<p class="count-intention"><strong>Learning intention:</strong> Start with one unit and explain how adding one gives the next counting number.</p>
 <section id="successor" aria-labelledby="successor-title">
 <h3 id="successor-title">One potato</h3>
-<p>Here’s one potato. <strong>One potato is our unit.</strong> Tap in the box below to put one more beside it.</p>
+<p>Tap the box to place your first potato. Every tap adds exactly one potato.</p>
 <div class="successor-demo">
-<p id="successor-count" aria-live="polite">One potato.</p>
+<p id="successor-count" aria-live="polite">Tap to place the first potato.</p>
 <button type="button" class="potato-field" id="successor-add" aria-label="Add one potato">
 <span id="successor-potatoes" class="potato-pile" aria-hidden="true"></span>
-<span id="potato-instruction" class="potato-instruction">Tap anywhere in the picture to add one.</span>
+<span id="potato-instruction" class="potato-instruction">Tap anywhere in the picture to place one.</span>
 </button>
 <button type="button" class="count-again" id="successor-reset">Start again</button>
 <div class="successor-tally-row"><span>Tally</span><span id="successor-tally" class="count-tally" role="img"></span></div>
 <p id="potato-next" hidden><a href="#writing-numbers">We’ve reached nine. How do we write the next number? →</a></p>
 </div>
-<aside class="definition-unit" aria-label="Definition to learn"><strong>Definition · Learn this</strong><p>The successor of a counting number is the number you get by adding 1.</p></aside>
+<p class="fr-note"><a href="https://etc.usf.edu/lit2go/66/counting-and-math-rhymes/4808/one-potato-two-potato/">Listen to the traditional “One Potato, Two Potato” counting rhyme</a>.</p>
+<details class="check" id="successor-diagram"><summary>Successor</summary><div class="frayer-grid">
+<div><strong>In plain English</strong><p>The one that comes next when you count.</p></div>
+<div><strong>How to get it</strong><p>Add one. Don’t double what you have.</p></div>
+<div><strong>Examples</strong><p><span class="fr-step"><svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="4 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="75" cy="25" r="8" fill="currentColor"/><circle cx="25" cy="75" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg> <span aria-label="then">→</span> <svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="5 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="75" cy="25" r="8" fill="currentColor"/><circle cx="50" cy="50" r="8" fill="currentColor"/><circle cx="25" cy="75" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg></span> Five is the successor of four.</p><p><span class="fr-step"><svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="2 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg> <span aria-label="then">→</span> <svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="3 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="50" cy="50" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg></span> Three is the successor of two.</p></div>
+<div><strong>Not an example</strong><p><span class="fr-step"><svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="2 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg> <span aria-label="then">→</span> <svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="4 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="75" cy="25" r="8" fill="currentColor"/><circle cx="25" cy="75" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg></span> Four isn’t the successor of two. You skipped three.</p></div>
+</div></details>
+<form class="unit-assess" data-unit-question="successor"><fieldset><legend>Which sentence gets “successor” wrong?</legend>
+<label class="unit-option"><input type="radio" name="answer" value="a"> <span>Five is the successor of four.</span></label>
+<label class="unit-option"><input type="radio" name="answer" value="b"> <span>Eight is the successor of six.</span></label>
+<label class="unit-option"><input type="radio" name="answer" value="c"> <span>Three is the successor of two.</span></label>
+<button type="submit" class="count-again">Check my answer</button><p class="unit-feedback" role="status" aria-live="polite"></p></fieldset></form>
+<p>In this chapter our natural numbers start at one: one, two, three, and so on. The amounts are the numbers. The digits, dots and tally marks are different ways to show them.</p>
 <h4>Tally marks</h4>
 <p>Make one <strong>vertical tally mark</strong> for each of the first four potatoes. For the fifth, draw a <strong>diagonal stroke</strong> across the four marks. Here it rises from left to right. Then start a new group. Try it on paper, or explain to someone how the marks show five.</p>
 <p class="math">1, 2, 3, 4, 5, …</p>
@@ -501,19 +515,20 @@ window.addEventListener('hashchange',openAnchor);openAnchor();
  const words=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
  const points=[[24,55,-16],[48,41,20],[69,57,-12],[35,72,8],[60,73,-25],[43,23,3],[74,28,30],[87,48,-10],[17,28,18],[18,75,-6],[55,55,14],[80,75,25]];
  const icon='<svg viewBox="0 0 44 31" focusable="false"><path d="M42 12c-1-8-10-12-19-11C15 2 4 4 2 12c-2 7 3 14 12 17 10 4 20 1 25-6 3-3 4-8 3-11Z" fill="#b88045" stroke="#694625" stroke-width="1.25"/><path d="M13 8h1m13 7h1m-9 5h1m13 2h1m-12-12h1m-13 6h1" stroke="#76502e" stroke-linecap="round" stroke-width="1.8"/></svg>';
- let units=1;
+ let units=0;
  function show(previous){
   pile.innerHTML=points.slice(0,units).map(([x,y,r])=>'<span style="left:'+x+'%;top:'+y+'%;--turn:'+r+'deg">'+icon+'</span>').join('');
-  count.textContent=words[units]+(units===1?' potato.':' potatoes.')+(previous?' '+previous+' + 1 = '+units+'.':'');
+  count.classList.toggle('first-potato-unit',units===1);
+  count.textContent=units===0?'Tap to place the first potato.':units===1?'One potato. This is our unit.':words[units]+' potatoes.'+(previous?' '+previous+' + 1 = '+units+'.':'');
   let groups='';
   for(let left=units;left>0;left-=5){const n=Math.min(left,5);groups+='<span class="tally-group" aria-hidden="true">'+'<i></i>'.repeat(Math.min(n,4))+(n===5?'<i class="tally-fifth"></i>':'')+'</span>';}
   tally.innerHTML=groups;tally.setAttribute('aria-label',units+' tally marks');
   potatoNext.hidden=units<9;
   if(units===9){add.setAttribute('aria-disabled','true');instruction.textContent='This picture stops at nine. Counting doesn’t.';}
-  else{add.removeAttribute('aria-disabled');instruction.textContent='Tap anywhere in the picture to add one.';}
+  else{add.removeAttribute('aria-disabled');instruction.textContent=units===0?'Tap anywhere in the picture to place one.':'Tap anywhere in the picture to add one.';}
  }
  add.addEventListener('click',()=>{if(units<9){const previous=units;units++;show(previous);}});
- reset.addEventListener('click',()=>{units=1;show();add.focus();});
+ reset.addEventListener('click',()=>{units=0;show();add.focus();});
  show();
  const group=document.getElementById('group-ten'), reading=document.getElementById('place-reading');
  let grouped=false;
@@ -577,7 +592,7 @@ if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
 })();
 </script><script>
 (() => {
- const answerKey={"factor":{"correct":"b","good":"Yes. 15 ÷ 3 = 5 with no remainder, so 3 is a factor of 15.","hints":{"a":"Try putting the larger number first in the division: what is 15 ÷ 3?","c":"Flip the two numbers and change the word multiple to factor."}},"odd":{"correct":"c","good":"Yes. 13 = 6 × 2 + 1. The one left over makes it odd.","hints":{"a":"Try 6 × 2 and 7 × 2. Does either give 13?","b":"Six pairs use 12. What happens to the last one?"}},"independent":{"correct":"a","good":"Yes. 17 = 5 × 3 + 2. Adding 3 makes another full group and leaves the same two over.","hints":{"b":"Find the largest multiple of 3 below 17. Is there anything left over?","c":"Write the next number after 17 in this pattern. Is that number odd?"}}};
+ const answerKey={"successor":{"correct":"b","good":"Yes. Six plus one is seven. Eight is the successor of seven, not six.","hints":{"a":"Four plus one is five. That sentence is right. Which sentence skips a number?","c":"Two plus one is three. That sentence is right. Which sentence skips a number?"}},"factor":{"correct":"b","good":"Yes. 15 ÷ 3 = 5 with no remainder, so 3 is a factor of 15.","hints":{"a":"Try putting the larger number first in the division: what is 15 ÷ 3?","c":"Flip the two numbers and change the word multiple to factor."}},"odd":{"correct":"c","good":"Yes. 13 = 6 × 2 + 1. The one left over makes it odd.","hints":{"a":"Try 6 × 2 and 7 × 2. Does either give 13?","b":"Six pairs use 12. What happens to the last one?"}},"independent":{"correct":"a","good":"Yes. 17 = 5 × 3 + 2. Adding 3 makes another full group and leaves the same two over.","hints":{"b":"Find the largest multiple of 3 below 17. Is there anything left over?","c":"Write the next number after 17 in this pattern. Is that number odd?"}}};
  for(const form of document.querySelectorAll('form[data-unit-question]')){
   const q=answerKey[form.dataset.unitQuestion], box=form.querySelector('.unit-feedback');
   form.addEventListener('change',()=>{box.textContent='';delete box.dataset.correct;});
