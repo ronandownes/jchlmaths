@@ -175,7 +175,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .remainder-table thead th{border-block-start:1px solid var(--ink)}
 .loose-ten{gap:.28em}.make-ten button{min-height:44px}
 #counting{position:relative}.count-intention{border-left:3px solid #287349;padding:.2rem .65rem;font-size:.95rem;margin:.5rem 0 1.1rem}.count-intention strong{color:#176842}.frayer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#d7e2ee;border:1px solid #d7e2ee;margin-top:.7rem}.frayer-grid>div{background:white;padding:.7rem;min-width:0}.frayer-grid p{margin:.25rem 0}.fr-step{display:inline-flex;align-items:center;gap:.45rem;vertical-align:middle;color:#174b91}.fr-die{width:2.45rem;height:2.45rem}.fr-note{font-size:.92em}.first-potato-unit{color:#176842;font-weight:bold}@media(min-width:1200px){.count-intention{position:absolute;top:2.2rem;left:100%;margin-left:.45rem;writing-mode:vertical-rl;max-height:23rem;line-height:1.55;border-left:0;border-top:3px solid #287349}}@media(max-width:440px){.frayer-grid{grid-template-columns:1fr}}
-</style></head>
+.gallery-filters{display:flex;flex-wrap:wrap;gap:.65rem 1rem;margin:1rem 0}.gallery-filters label{display:grid;gap:.18rem;font-size:.95rem;min-width:0}.gallery-filters select{font:inherit;max-width:100%;padding:.4rem;border:1px solid #8092aa;border-radius:4px;color:#152341;background:white}.gallery-links{padding:0;list-style:none}.gallery-links li{padding:.65rem .15rem;border-bottom:1px solid #d5deeb}.gallery-links li[hidden]{display:none}.gallery-links small{display:block;color:#465368}</style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="count-strawberry" viewBox="0 0 84 70">
  <g stroke="#151515" stroke-linecap="round" stroke-linejoin="round">
@@ -211,6 +211,7 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <li><a href="#algebra-first"><span class="chapter-number">2</span><strong>Algebra</strong><small>Start with equality and unknowns.</small></a></li>
 <li><a href="#simultaneous-equations"><span class="chapter-number">2a</span><strong>Simultaneous equations</strong><small>Work out two prices from two clues.</small></a></li>
 <li><a href="#descriptive-statistics"><span class="chapter-number">3</span><strong>Descriptive Statistics</strong><small>Read real rainfall charts and compare places.</small></a></li>
+<li><a href="#question-gallery"><span class="chapter-number">↗</span><strong>Question gallery</strong><small>Find practice by topic and subtopic.</small></a></li>
 <li><a href="#outcome-reference"><span class="chapter-number">↗</span><strong>Learning outcomes</strong><small>Junior Cycle reference.</small></a></li>
 </ol>
 </nav>
@@ -367,6 +368,22 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <details class="check"><summary>Hint</summary><p>Write the swap as three adult tickets minus two student tickets. How can you make a positive two in front of the student price in the other equation?</p></details>
 <details class="check"><summary>Check your answer</summary><p>Double the first equation to get 2<var>a</var> + 2<var>s</var> = 24. Add 3<var>a</var> − 2<var>s</var> = 16 to get 5<var>a</var> = 40. An adult ticket is €8 and a student ticket is €4. Check: 3 × €8 − 2 × €4 = €16.</p></details>
 </section>
+<section class="opening" id="question-gallery" aria-labelledby="gallery-title">
+<p class="lesson-kicker">Practice · Choose a topic</p><h2 id="gallery-title">Question gallery</h2>
+<p>Choose what you want to practise. The links open the relevant page of the original exam paper.</p>
+<div class="gallery-filters"><label for="gallery-topic">Topic <select id="gallery-topic"><option value="">All topics</option><option>Number</option><option>Sets</option><option>Algebra</option></select></label><label for="gallery-subtopic">Subtopic <select id="gallery-subtopic"><option value="">All subtopics</option><option data-topic="Number">Multiples and factors</option><option data-topic="Sets">Venn diagrams</option><option data-topic="Algebra">Linear simultaneous equations</option></select></label></div>
+<p class="note" id="gallery-count" role="status">9 checked question links</p><ul class="gallery-links"><li data-q-topic="Number" data-q-subtopic="Multiples and factors"><a href="https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-JC-O-2026.pdf#page=3">Find a lowest common multiple</a><small>Question 1(c) · Ordinary · 2026 · original paper</small></li>
+<li data-q-topic="Number" data-q-subtopic="Multiples and factors"><a href="https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-JC-O-2025.pdf#page=10">Find a lowest common multiple</a><small>Question 8(a)(ii) · Ordinary · 2025 · original paper</small></li>
+<li data-q-topic="Number" data-q-subtopic="Multiples and factors"><a href="https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-JC-O-2025.pdf#page=10">Complete a list of factors</a><small>Question 8(b) · Ordinary · 2025 · original paper</small></li>
+<li data-q-topic="Sets" data-q-subtopic="Venn diagrams"><a href="https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-JC-H-2024.pdf#page=9">Place elements in the right regions</a><small>Question 5 · Higher · 2024 · original paper</small></li>
+<li data-q-topic="Sets" data-q-subtopic="Venn diagrams"><a href="https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-JC-O-2025.pdf#page=7">Complete a two-set diagram</a><small>Question 5(a) · Ordinary · 2025 · original paper</small></li>
+<li data-q-topic="Sets" data-q-subtopic="Venn diagrams"><a href="https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-JC-H-2025.pdf#page=20">Work with unknowns in a two-set diagram</a><small>Question 10(a) · Higher · 2025 · original paper</small></li>
+<li data-q-topic="Sets" data-q-subtopic="Venn diagrams"><a href="https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-JC-H-2026.pdf#page=12">Complete a three-set diagram</a><small>Question 7(a) · Higher · 2026 · original paper</small></li>
+<li data-q-topic="Algebra" data-q-subtopic="Linear simultaneous equations"><a href="https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-JC-H-2025.pdf#page=23">Solve two equations</a><small>Question 12(b) · Higher · 2025 · original paper</small></li>
+<li data-q-topic="Algebra" data-q-subtopic="Linear simultaneous equations"><a href="https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-JC-H-2026.pdf#page=13">Build equations from a Venn diagram and solve</a><small>Question 7(b) · Higher · 2026 · original paper</small></li></ul>
+<p>Practising the language of counting? <a href="#successor-diagram">Try the successor diagram and the check below it</a>.</p>
+<p class="note">This is a starter selection, not a complete catalogue. <a href="https://ronandownes.github.io/pastpapers/">Open the paper archive</a>.</p>
+</section>
 <section class="opening" id="descriptive-statistics" aria-labelledby="descriptive-statistics-title">
 <p class="lesson-kicker">Statistics · Reading data</p>
 <h2 id="descriptive-statistics-title">Descriptive Statistics</h2>
@@ -491,7 +508,7 @@ function tallyGroups(n){return [Math.min(5,n),Math.max(0,n-5)].filter(Boolean);}
 const menu=document.getElementById('menu');
 menu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
-const bookViews=['preface','counting','algebra-first','simultaneous-equations','descriptive-statistics','outcome-reference'].map(id=>document.getElementById(id));
+const bookViews=['preface','counting','algebra-first','simultaneous-equations','question-gallery','descriptive-statistics','outcome-reference'].map(id=>document.getElementById(id));
 const routingHome=document.getElementById('book-home'),routingCover=document.getElementById('book-cover'),routingToolbar=document.getElementById('book-toolbar');
 function openAnchor(){
  const current=document.getElementById(location.hash.slice(1));
@@ -606,4 +623,4 @@ if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
  }
 })();
 </script>
-</body></html>
+<script>(()=>{const t=document.querySelector('#gallery-topic'),s=document.querySelector('#gallery-subtopic'),r=document.querySelector('#gallery-count'),cards=[...document.querySelectorAll('[data-q-topic]')];function filter(){let n=0;for(const c of cards){c.hidden=!!((t.value&&c.dataset.qTopic!==t.value)||(s.value&&c.dataset.qSubtopic!==s.value));if(!c.hidden)n++;}r.textContent=n+' checked question '+(n===1?'link':'links');}t.addEventListener('change',()=>{s.value='';for(const o of s.options){o.hidden=!!(o.dataset.topic&&t.value&&o.dataset.topic!==t.value);o.disabled=o.hidden;}filter();});s.addEventListener('change',filter);filter();})();</script></body></html>
