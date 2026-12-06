@@ -167,6 +167,10 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 .unit-assess legend{font-weight:bold;padding:0 .25em}
 .unit-option{display:flex;align-items:baseline;gap:.45em;padding:.35em .1em;cursor:pointer}
 .unit-option input{flex:none;accent-color:#176842}.unit-assess button{min-height:44px;margin-top:.3em}
+.false-check legend{font-weight:400}
+.false-check .unit-option{align-items:flex-start;gap:.55em;min-height:44px}
+.false-check input[type="checkbox"]{inline-size:1em;block-size:1em;margin:.27em 0 0}
+.false-check .unit-option:focus-within{outline:2px solid currentColor;outline-offset:2px}
 .unit-feedback{margin:.35em 0 .1em}.unit-feedback[data-correct="true"]{color:#176842}
 .remainder-table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.75em 0;max-width:100%;text-align:left}
 .remainder-table caption{text-align:left;font-weight:bold;margin-bottom:.3em}
@@ -239,11 +243,12 @@ footer{font-size:.84em;border-top:1px solid var(--line);padding-top:.65em;margin
 <div><strong>Examples</strong><p><span class="fr-step"><svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="4 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="75" cy="25" r="8" fill="currentColor"/><circle cx="25" cy="75" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg> <span aria-label="then">→</span> <svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="5 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="75" cy="25" r="8" fill="currentColor"/><circle cx="50" cy="50" r="8" fill="currentColor"/><circle cx="25" cy="75" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg></span> Five is the successor of four.</p><p><span class="fr-step"><svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="2 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg> <span aria-label="then">→</span> <svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="3 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="50" cy="50" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg></span> Three is the successor of two.</p></div>
 <div><strong>Not an example</strong><p><span class="fr-step"><svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="2 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg> <span aria-label="then">→</span> <svg class="fr-die" viewBox="0 0 100 100" role="img" aria-label="4 dots"><rect x="4" y="4" width="92" height="92" rx="18" fill="white" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="25" r="8" fill="currentColor"/><circle cx="75" cy="25" r="8" fill="currentColor"/><circle cx="25" cy="75" r="8" fill="currentColor"/><circle cx="75" cy="75" r="8" fill="currentColor"/></svg></span> Four isn’t the successor of two. You skipped three.</p></div>
 </div></details>
-<form class="unit-assess" data-unit-question="successor"><fieldset><legend>Which sentence gets “successor” wrong?</legend>
-<label class="unit-option"><input type="radio" name="answer" value="a"> <span>Five is the successor of four.</span></label>
-<label class="unit-option"><input type="radio" name="answer" value="b"> <span>Eight is the successor of six.</span></label>
-<label class="unit-option"><input type="radio" name="answer" value="c"> <span>Three is the successor of two.</span></label>
-<button type="submit" class="count-again">Check my answer</button><p class="unit-feedback" role="status" aria-live="polite"></p></fieldset></form>
+<form id="successor-check" class="unit-assess false-check" data-unit-question="successor"><fieldset><legend>Select every sentence that is false.</legend>
+<label class="unit-option"><input type="checkbox" name="answer" value="a"> <span>Five is the successor of four.</span></label>
+<label class="unit-option"><input type="checkbox" name="answer" value="b"> <span>Eight is the successor of six.</span></label>
+<label class="unit-option"><input type="checkbox" name="answer" value="c"> <span>Three is the successor of two.</span></label>
+<label class="unit-option"><input type="checkbox" name="answer" value="d"> <span>Nine is the successor of ten.</span></label>
+<button type="submit" class="count-again">Check my answers</button><p class="unit-feedback" role="status" aria-live="polite"></p></fieldset></form>
 <p>In this chapter our natural numbers start at one: one, two, three, and so on. The amounts are the numbers. The digits, dots and tally marks are different ways to show them.</p>
 <section class="chapter-passage" id="tallying" aria-labelledby="tallying-title"><h4 id="tallying-title">Tallying: one mark for one thing</h4>
 <p>Keep making the same <strong>vertical mark</strong>. When you reach the fifth, draw a <strong>rising diagonal stroke</strong> across the first four. Now five stands out and you can start a new group.</p>
@@ -605,12 +610,20 @@ if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
 })();
 </script><script>
 (() => {
- const answerKey={"successor":{"correct":"b","good":"Yes. Six plus one is seven. Eight is the successor of seven, not six.","hints":{"a":"Four plus one is five. That sentence is right. Which sentence skips a number?","c":"Two plus one is three. That sentence is right. Which sentence skips a number?"}},"factor":{"correct":"b","good":"Yes. 15 ÷ 3 = 5 with no remainder, so 3 is a factor of 15.","hints":{"a":"Try putting the larger number first in the division: what is 15 ÷ 3?","c":"Flip the two numbers and change the word multiple to factor."}},"odd":{"correct":"c","good":"Yes. 13 = 6 × 2 + 1. The one left over makes it odd.","hints":{"a":"Try 6 × 2 and 7 × 2. Does either give 13?","b":"Six pairs use 12. What happens to the last one?"}},"independent":{"correct":"a","good":"Yes. 17 = 5 × 3 + 2. Adding 3 makes another full group and leaves the same two over.","hints":{"b":"Find the largest multiple of 3 below 17. Is there anything left over?","c":"Write the next number after 17 in this pattern. Is that number odd?"}}};
+ const answerKey={"successor":{"correct":["b","d"],"good":"Correct. Six plus one is seven, and ten plus one is eleven. Both sentences you selected are false.","hints":{"a":"Four plus one is five. That sentence is true, so leave it unticked.","c":"Two plus one is three. That sentence is true, so leave it unticked."}},"factor":{"correct":"b","good":"Yes. 15 ÷ 3 = 5 with no remainder, so 3 is a factor of 15.","hints":{"a":"Try putting the larger number first in the division: what is 15 ÷ 3?","c":"Flip the two numbers and change the word multiple to factor."}},"odd":{"correct":"c","good":"Yes. 13 = 6 × 2 + 1. The one left over makes it odd.","hints":{"a":"Try 6 × 2 and 7 × 2. Does either give 13?","b":"Six pairs use 12. What happens to the last one?"}},"independent":{"correct":"a","good":"Yes. 17 = 5 × 3 + 2. Adding 3 makes another full group and leaves the same two over.","hints":{"b":"Find the largest multiple of 3 below 17. Is there anything left over?","c":"Write the next number after 17 in this pattern. Is that number odd?"}}};
  for(const form of document.querySelectorAll('form[data-unit-question]')){
   const q=answerKey[form.dataset.unitQuestion], box=form.querySelector('.unit-feedback');
   form.addEventListener('change',()=>{box.textContent='';delete box.dataset.correct;});
   form.addEventListener('submit',event=>{
    event.preventDefault();
+   if(Array.isArray(q.correct)){
+    const selected=Array.from(form.querySelectorAll('input:checked'),input=>input.value);
+    const wrong=selected.find(value=>!q.correct.includes(value));
+    const correct=selected.length===q.correct.length&&!wrong;
+    box.dataset.correct=String(correct);
+    box.textContent=correct?q.good:wrong?q.hints[wrong]:selected.length?'You found one false sentence. Look for another.':'Select a sentence you think is false, then check.';
+    return;
+   }
    const selected=form.querySelector('input:checked')?.value;
    if(!selected){box.textContent='Choose an answer before you check.';delete box.dataset.correct;return;}
    const correct=selected===q.correct;
